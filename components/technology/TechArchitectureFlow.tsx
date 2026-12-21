@@ -65,7 +65,7 @@ export default function TechArchitectureFlow() {
   ];
 
   return (
-    <section id="architecture" className="py-24 md:py-32 px-6 lg:px-12 bg-slate-50 text-slate-800 relative overflow-hidden">
+    <section id="architecture" className="section-spacing px-6 lg:px-12 bg-slate-50 text-slate-800 relative overflow-hidden">
       {/* Background Cyber Grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_50%,#000_70%,transparent_100%)]" />
 

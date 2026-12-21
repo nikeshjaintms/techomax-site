@@ -19,7 +19,7 @@ export default function GlobalPresenceMap() {
   ];
 
   return (
-    <section className="relative w-full bg-[#050914] text-white py-16 md:py-28 overflow-hidden">
+    <section className="section-spacing relative w-full bg-[#050914] text-white overflow-hidden">
       
       {/* Premium Background Effects */}
       <div className="absolute inset-0 pointer-events-none">

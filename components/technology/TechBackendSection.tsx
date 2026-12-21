@@ -102,7 +102,7 @@ export default function TechBackendSection() {
   ];
 
   return (
-    <section id="backend-technologies" className="scroll-mt-28 py-24 md:py-32 px-6 lg:px-12 bg-white relative overflow-hidden border-b border-[rgba(47,107,255,0.08)]">
+    <section id="backend-technologies" className="scroll-mt-28 section-spacing px-6 lg:px-12 bg-white relative overflow-hidden border-b border-[rgba(47,107,255,0.08)]">
       {/* Decorative Glow */}
       <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-r from-[#2F6BFF]/10 to-transparent rounded-full blur-[100px] pointer-events-none" />
 

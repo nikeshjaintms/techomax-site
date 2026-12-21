@@ -14,7 +14,7 @@ export default function FAQ() {
   };
 
   return (
-    <section className="py-24 md:py-32 px-6 md:px-16 lg:px-20 relative bg-slate-50 overflow-hidden">
+    <section className="section-spacing px-6 md:px-16 lg:px-20 relative bg-slate-50 overflow-hidden">
       <div className="max-w-[1000px] mx-auto">
         <SectionTitle
           subtitle="FREQUENTLY ASKED QUESTIONS"

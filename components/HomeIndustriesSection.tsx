@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { INDUSTRIES, getIndustryProjects } from "@/data/industries";
@@ -15,7 +16,7 @@ export default function HomeIndustriesSection() {
   );
 
   return (
-    <section className="py-24 md:py-32 px-4 sm:px-6 lg:px-12 bg-[#F8FAFC] bg-blueprint-lines relative overflow-hidden border-t border-[rgba(18,59,143,0.06)]">
+    <section className="section-spacing px-4 sm:px-6 lg:px-12 bg-[#F8FAFC] bg-blueprint-lines relative overflow-hidden border-t border-[rgba(18,59,143,0.06)]">
       {/* Subtle Ambient Brand Orbs */}
       <div
         aria-hidden="true"
@@ -65,11 +66,11 @@ export default function HomeIndustriesSection() {
                 >
                   {/* Visual Thumbnail */}
                   <div className="relative aspect-[16/10] w-full bg-[#F4F7FD] overflow-hidden border-b border-slate-100">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={industry.coverImage}
                       alt={`${industry.title} solutions`}
-                      loading="lazy"
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent" />

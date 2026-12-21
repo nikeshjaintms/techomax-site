@@ -1,6 +1,7 @@
 "use client";
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'motion/react';
 
 export interface TechHeroProps {
@@ -18,9 +19,13 @@ export default function TechHero({ onExplore, onStartProject }: TechHeroProps) {
         animate={{ scale: 1 }}
         transition={{ duration: 1.5, ease: 'easeOut' }}
       >
-        <div 
-          className="w-full h-full bg-cover bg-top bg-no-repeat"
-          style={{ backgroundImage: `url('/images/hero_tech_woman.jpg')` }}
+        <Image
+          src="/images/hero_tech_woman.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-top"
         />
 
         {/* Premium Overlay: Navy gradient from left to right */}

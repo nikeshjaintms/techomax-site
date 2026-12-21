@@ -13,7 +13,7 @@ export default function AboutCTA({ onStartProject }: { onStartProject?: () => vo
     }
   };
   return (
-    <section className="py-16 md:py-28 px-5 sm:px-6 md:px-16 lg:px-20 relative bg-slate-50 overflow-hidden font-sans">
+    <section className="section-spacing px-5 sm:px-6 md:px-16 lg:px-20 relative bg-slate-50 overflow-hidden font-sans">
       {/* Concentric Wave Vector Background */}
       <WaveLinesBackground strokeColor="#2563EB" />
 

@@ -1,5 +1,6 @@
 "use client";
 import React from 'react';
+import Image from "next/image";
 import { motion } from 'motion/react';
 import {
   BookOpen,
@@ -47,7 +48,7 @@ export default function CareerLearningGrowth() {
   ];
 
   return (
-    <section className="py-20 lg:py-32 bg-white font-sans relative overflow-hidden">
+    <section className="section-spacing bg-white font-sans relative overflow-hidden">
       {/* Background ambient accents */}
       <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -113,9 +114,11 @@ export default function CareerLearningGrowth() {
               className="relative rounded-3xl overflow-hidden p-3 bg-gradient-to-br from-[#2F6BFF]/25 via-white/40 to-[#3CCBFF]/25 shadow-[0_20px_50px_rgba(18,59,143,0.12)] border border-white/80 backdrop-blur-md"
             >
               <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-800">
-                <img
+                <Image
                   src="/images/cloud_enterprise_architecture.png"
                   alt="Techomax Learning & Cloud Architecture"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-800/80 via-[#081B4B]/20 to-transparent" />

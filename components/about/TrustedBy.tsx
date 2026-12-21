@@ -89,7 +89,7 @@ const MARQUEE_ITEMS = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
 
 export default function TrustedBy() {
   return (
-    <section className="py-14 md:py-20 bg-white relative overflow-hidden border-t border-b border-slate-100 font-sans">
+    <section className="section-spacing-sm bg-white relative overflow-hidden border-t border-b border-slate-100 font-sans">
       {/* Header */}
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-12 mb-10 sm:mb-12 text-center flex flex-col items-center">
         <motion.div

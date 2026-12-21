@@ -19,7 +19,7 @@ export default function SectionTitle({
   return (
     <div
       className={cn(
-        "flex flex-col max-w-3xl mb-12 md:mb-16",
+        "flex flex-col max-w-3xl mb-10 md:mb-12",
         alignmentStyles,
         className
       )}

@@ -30,7 +30,7 @@ export default function AiStaffingPage() {
     <div className="pt-[80px] lg:pt-[118px]">
       
       {/* Hero Section */}
-      <section className="bg-[#0c1e33] py-24 lg:py-32 px-6 lg:px-12 relative overflow-hidden">
+      <section className="bg-[#0c1e33] section-spacing px-6 lg:px-12 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-600/20 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-sky-600/20 rounded-full blur-[100px] pointer-events-none" />
         
@@ -76,7 +76,7 @@ export default function AiStaffingPage() {
       </section>
 
       {/* Services Grid */}
-      <section className="py-24 bg-white px-6 lg:px-12">
+      <section className="section-spacing bg-white px-6 lg:px-12">
         <div className="max-w-[1200px] mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-5xl font-black text-slate-900 font-heading mb-6">Comprehensive AI Staffing Services</h2>
@@ -126,7 +126,7 @@ export default function AiStaffingPage() {
       />
 
       {/* Hiring Models */}
-      <section id="hiring-models" className="py-24 bg-[#0c1e33] px-6 lg:px-12">
+      <section id="hiring-models" className="section-spacing bg-[#0c1e33] px-6 lg:px-12">
         <div className="max-w-[1200px] mx-auto text-center">
           <h2 className="text-3xl lg:text-5xl font-black text-white font-heading mb-6">Flexible Hiring Models</h2>
           <p className="text-lg text-slate-300 max-w-3xl mx-auto mb-16">
@@ -182,7 +182,7 @@ export default function AiStaffingPage() {
       </section>
 
       {/* The Techomax Advantage */}
-      <section className="py-24 bg-white px-6 lg:px-12">
+      <section className="section-spacing bg-white px-6 lg:px-12">
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
             <h2 className="text-3xl lg:text-4xl font-black text-slate-900 font-heading mb-6">Why Hire AI Developers From Us?</h2>
@@ -253,7 +253,7 @@ export default function AiStaffingPage() {
       </section>
 
       {/* Tech Stack Horizontal */}
-      <section className="py-12 bg-slate-900 px-6 lg:px-12">
+      <section className="section-spacing-sm bg-slate-900 px-6 lg:px-12">
         <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <h2 className="text-2xl font-black text-white font-heading shrink-0">AI Tech Expertise</h2>
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 lg:gap-4">

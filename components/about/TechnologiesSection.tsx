@@ -17,7 +17,7 @@ const techStack = [
 
 export default function TechnologiesSection() {
   return (
-    <section className="py-[140px] px-6 lg:px-12 relative bg-slate-50 overflow-hidden">
+    <section className="section-spacing px-6 lg:px-12 relative bg-slate-50 overflow-hidden">
       {/* Background Grid */}
       <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
 

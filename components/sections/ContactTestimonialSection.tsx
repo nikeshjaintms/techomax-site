@@ -56,7 +56,7 @@ export default function ContactTestimonialSection() {
   }, []);
 
   return (
-    <section className="py-20 md:py-28 px-4 sm:px-6 md:px-16 lg:px-20 relative bg-white overflow-hidden font-sans border-t border-blue-600/10">
+    <section className="section-spacing px-4 sm:px-6 md:px-16 lg:px-20 relative bg-white overflow-hidden font-sans border-t border-blue-600/10">
       {/* Concentric Wave Vector Background on Left Side */}
       <WaveLinesBackground strokeColor="#2563EB" />
 

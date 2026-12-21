@@ -32,7 +32,7 @@ export default function CareerCTA({ onExplorePositions }: CareerCTAProps) {
   };
 
   return (
-    <section className="relative py-24 lg:py-36 bg-gradient-to-br from-[#0c1e33] via-[#123B8F]/85 to-[#0c1e33] text-white overflow-hidden font-sans">
+    <section className="section-spacing relative bg-gradient-to-br from-[#0c1e33] via-[#123B8F]/85 to-[#0c1e33] text-white overflow-hidden font-sans">
       {/* Dark Animated Background Gradients & Glow */}
       <div className="absolute inset-0 bg-blueprint-lines opacity-20 pointer-events-none" />
 

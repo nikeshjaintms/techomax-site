@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Info, Users, Briefcase, Award, Phone, GraduationCap } from 'lucide-react';
 
 interface CompanyMegaMenuProps {
@@ -87,7 +87,7 @@ export default function CompanyMegaMenu({
           {/* Left Content (3 Columns) */}
           <motion.div variants={itemVariants} className="lg:col-span-3 px-4 border-r border-[#1e344e] flex flex-col justify-between h-full pr-8">
             <div>
-              <h3 className="text-[32px] leading-tight text-white mb-6 font-serif tracking-wide" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>
+              <h3 className="text-[32px] leading-tight text-white mb-6 font-heading tracking-wide">
                 Our<br/>Company
               </h3>
               <p className="text-[14px] text-slate-400 leading-relaxed font-medium">
@@ -108,7 +108,7 @@ export default function CompanyMegaMenu({
                   <div className="mb-4">
                      {item.icon}
                   </div>
-                  <span className={`text-[18px] text-white font-serif mb-2 group-hover/item:text-blue-400 transition-colors`} style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>
+                  <span className={`text-[18px] text-white font-heading mb-2 group-hover/item:text-blue-400 transition-colors`}>
                     {item.title}
                   </span>
                   <div className="w-8 h-px bg-white/30 mb-3 group-hover/item:w-12 group-hover/item:bg-blue-400 transition-all"></div>

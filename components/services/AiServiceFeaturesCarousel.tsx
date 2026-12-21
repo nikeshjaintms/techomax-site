@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion, useMotionValue, useTransform } from "motion/react";
 import { Sparkle, Sliders, Image as ImageIcon, Database, Code, Video, User, PenTool, Shield } from "lucide-react";
 
 // For icon resolution from string names
@@ -50,9 +50,9 @@ export default function AiServiceFeaturesCarousel({
   }, []);
 
   return (
-    <section className="bg-[#161616] py-24 border-t border-white/5 overflow-hidden">
+    <section className="bg-[#161616] section-spacing border-t border-white/5 overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12 mb-12">
-        <h2 className="text-3xl lg:text-4xl font-serif text-white max-w-2xl" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>
+        <h2 className="text-3xl lg:text-4xl font-heading text-white max-w-2xl">
           Our {serviceTitle} Services
         </h2>
       </div>

@@ -9,7 +9,7 @@ import {
 
 export default function CareerFeatures() {
   return (
-    <section className="bg-white py-20 lg:py-32 font-sans relative">
+    <section className="section-spacing bg-white font-sans relative">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-12">
         
         {/* Why Choose Techomax (Careers Edition) Header */}

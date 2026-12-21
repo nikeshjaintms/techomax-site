@@ -201,7 +201,7 @@ export default function TechComparisonTable() {
       : COMPARISON_DATA.filter((item) => item.category === selectedCategory);
 
   return (
-    <section id="technology-comparison" className="py-24 md:py-32 px-6 lg:px-12 bg-white relative overflow-hidden border-b border-[rgba(47,107,255,0.08)]">
+    <section id="technology-comparison" className="section-spacing px-6 lg:px-12 bg-white relative overflow-hidden border-b border-[rgba(47,107,255,0.08)]">
       {/* Decorative Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-gradient-to-b from-[#2F6BFF]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
 

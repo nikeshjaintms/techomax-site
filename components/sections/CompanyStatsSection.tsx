@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef } from "react";
-import { motion, useInView, animate } from "framer-motion";
+import { motion, useInView, animate } from "motion/react";
 
 function AnimatedCounter({ value, suffix, color }: { value: number; suffix: string; color: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -40,7 +40,7 @@ export default function CompanyStatsSection() {
   ];
 
   return (
-    <section className="py-12 md:py-16 px-6 lg:px-12 relative bg-[#0B1121] overflow-hidden border-y border-white/5">
+    <section className="section-spacing-sm px-6 lg:px-12 relative bg-[#0B1121] overflow-hidden border-y border-white/5">
       {/* Background glow effects */}
       <div className="absolute top-0 left-0 w-[800px] h-[800px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none translate-x-1/3 translate-y-1/3" />

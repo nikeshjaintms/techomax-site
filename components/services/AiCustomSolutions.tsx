@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface Feature {
   title: string;
@@ -66,7 +66,7 @@ export default function AiCustomSolutions({
   const duplicatedFeatures = shouldReduceMotion ? features : [...features, ...features];
 
   return (
-    <section className="py-24 px-6 lg:px-12 bg-[#040B16] relative overflow-hidden">
+    <section className="section-spacing px-6 lg:px-12 bg-[#040B16] relative overflow-hidden">
       {/* Ambient background glows */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[120px] pointer-events-none"></div>
@@ -89,6 +89,8 @@ export default function AiCustomSolutions({
           <img 
             src={imageSrc} 
             alt="AI Accessibility" 
+            loading="lazy"
+            decoding="async"
             className="w-full h-auto max-h-[600px] object-contain rounded-3xl shadow-2xl relative z-10 border border-white/5 group-hover:scale-[1.02] transition-transform duration-700" 
           />
         </div>
@@ -131,6 +133,8 @@ export default function AiCustomSolutions({
                         <img 
                           src={feature.iconUrl} 
                           alt={feature.title} 
+                          loading="lazy"
+                          decoding="async"
                           className="w-7 h-7 object-contain drop-shadow-md" 
                           style={{ filter: isCyan ? 'drop-shadow(0 0 8px rgba(6,182,212,0.5))' : 'drop-shadow(0 0 8px rgba(59,130,246,0.5))' }}
                         />

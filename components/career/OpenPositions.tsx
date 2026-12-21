@@ -115,7 +115,7 @@ export default function OpenPositions() {
   return (
     <section
       id="open-positions"
-      className="py-20 lg:py-32 bg-slate-50 font-sans relative overflow-hidden"
+      className="section-spacing bg-slate-50 font-sans relative overflow-hidden"
     >
       {/* Background glow accents */}
 

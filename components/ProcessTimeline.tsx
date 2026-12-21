@@ -45,7 +45,7 @@ export default function ProcessTimeline() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-slate-50 py-20 md:py-32 px-4 sm:px-6 md:px-8 lg:px-12 relative overflow-hidden font-sans">
+    <section className="section-spacing bg-slate-50 px-4 sm:px-6 md:px-8 lg:px-12 relative overflow-hidden font-sans">
 
       {/* Subtle aesthetic background */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-tech-blue/[0.02] rounded-full blur-[100px] pointer-events-none"></div>

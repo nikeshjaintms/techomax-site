@@ -36,7 +36,7 @@ export default function TechOverviewSection() {
   ];
 
   return (
-    <section className="py-24 md:py-32 px-6 lg:px-12 bg-white relative overflow-hidden border-b border-[rgba(41,98,255,0.08)]">
+    <section className="section-spacing px-6 lg:px-12 bg-white relative overflow-hidden border-b border-[rgba(41,98,255,0.08)]">
       {/* Background Decorative Mesh */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-[#2962FF]/5 to-transparent rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-[#60A5FA]/10 to-transparent rounded-full blur-[90px] pointer-events-none" />

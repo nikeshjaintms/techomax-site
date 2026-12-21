@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from "next/image";
 import { LucideIcon, BrainCircuit, Eye, MessageSquare, Bot, Cpu, LineChart, Network, Sparkles } from 'lucide-react';
 
 interface Feature {
@@ -30,7 +31,7 @@ export default function AiServiceDetailedFeatures({ serviceTitle, features, icon
   };
 
   return (
-    <section className="bg-white text-slate-900 py-20 md:py-24 px-4 sm:px-6 lg:px-12 relative z-10 overflow-x-hidden">
+    <section className="bg-white text-slate-900 section-spacing px-4 sm:px-6 lg:px-12 relative z-10 overflow-x-hidden">
       <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
         
         {/* Left Column */}
@@ -53,13 +54,13 @@ export default function AiServiceDetailedFeatures({ serviceTitle, features, icon
                 {/* Image 1 (Back) */}
                 <div className="absolute top-0 right-0 w-[80%] rounded-3xl overflow-hidden shadow-[0_20px_50px_-12px_rgba(37,99,235,0.2)] border border-slate-200/60 group z-10 transition-transform duration-700 hover:-translate-y-2 hover:shadow-[0_30px_60px_-15px_rgba(37,99,235,0.3)]">
                   <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10 duration-500"></div>
-                  <img src="/images/ai_integration.jpg" alt="Generative AI Integration" className="w-full aspect-[4/3] object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                  <Image src="/images/ai_integration.jpg" alt="Generative AI Integration" width={800} height={600} sizes="(max-width: 768px) 80vw, 36vw" className="w-full aspect-[4/3] object-cover transform group-hover:scale-105 transition-transform duration-700" />
                 </div>
                 
                 {/* Image 2 (Front/Bottom Left) */}
                 <div className="absolute bottom-4 left-0 w-[75%] rounded-3xl overflow-hidden shadow-[0_20px_50px_-12px_rgba(37,99,235,0.4)] border-[6px] border-white group z-20 transition-transform duration-700 hover:-translate-y-2 hover:shadow-[0_30px_60px_-15px_rgba(37,99,235,0.5)]">
                   <div className="absolute inset-0 bg-gradient-to-tr from-purple-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10 duration-500"></div>
-                  <img src="/images/ai_neural_face.jpg" alt="Neural AI Face" className="w-full aspect-[4/3] object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                  <Image src="/images/ai_neural_face.jpg" alt="Neural AI Face" width={800} height={600} sizes="(max-width: 768px) 80vw, 36vw" className="w-full aspect-[4/3] object-cover transform group-hover:scale-105 transition-transform duration-700" />
                 </div>
                 
                 {/* Floating Badge Top Left */}

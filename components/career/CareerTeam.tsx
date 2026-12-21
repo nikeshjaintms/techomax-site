@@ -1,5 +1,6 @@
 "use client";
 import React from 'react';
+import Image from "next/image";
 import { motion } from 'motion/react';
 import { Linkedin, Sparkles } from 'lucide-react';
 
@@ -48,7 +49,7 @@ export default function CareerTeam() {
   ];
 
   return (
-    <section className="py-20 lg:py-32 bg-slate-50 font-sans relative overflow-hidden">
+    <section className="section-spacing bg-slate-50 font-sans relative overflow-hidden">
       {/* Background visual accents */}
       <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
       <div className="absolute top-0 left-1/4 w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
@@ -85,9 +86,12 @@ export default function CareerTeam() {
               <div>
                 {/* Circular Avatar with Luxury Gradient Ring */}
                 <div className="relative w-24 h-24 mx-auto mb-6 rounded-full p-1 bg-gradient-to-tr from-[#2F6BFF] via-[#3CCBFF] to-white/60 shadow-lg group-hover:scale-105 transition-transform duration-300">
-                  <img
+                  <Image
                     src={member.avatarUrl}
                     alt={member.name}
+                    width={96}
+                    height={96}
+                    sizes="96px"
                     className="w-full h-full object-cover rounded-full bg-slate-800"
                   />
                   <div className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-slate-100 border border-blue-600/30 flex items-center justify-center text-blue-600 shadow-sm">

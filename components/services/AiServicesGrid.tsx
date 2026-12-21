@@ -66,7 +66,7 @@ const services = [
 
 export default function AiServicesGrid() {
   return (
-    <section className="relative bg-white py-24 overflow-hidden">
+    <section className="relative bg-white section-spacing overflow-hidden">
       {/* Background decorations matching the image */}
       <div className="absolute top-1/4 left-0 w-64 h-64 bg-blue-50 rounded-full blur-3xl opacity-60 -translate-x-1/2 pointer-events-none"></div>
       <div className="absolute bottom-1/4 right-0 w-64 h-64 bg-red-50 rounded-full blur-3xl opacity-60 translate-x-1/2 pointer-events-none"></div>

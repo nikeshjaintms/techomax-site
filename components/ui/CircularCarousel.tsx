@@ -2,8 +2,8 @@
 
 import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
-
 import './CircularCarousel.css';
+import Image from 'next/image';
 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
@@ -466,7 +466,6 @@ const CircularCarousel = forwardRef<CircularCarouselHandle, CircularCarouselProp
   const sourcesKey = incoming.map(item => item.src).join('|');
 
   useEffect(() => {
-    let cancelled = false;
     const next = incomingRef.current;
     const smooth = readyRef.current && next.length === listRef.current.length;
     if (!smooth) {
@@ -474,41 +473,26 @@ const CircularCarousel = forwardRef<CircularCarouselHandle, CircularCarouselProp
       setLeaving(null);
       setList(next);
     }
-    const sources = next.slice(0, 16).map(item => item.src);
-    const load = (src: string) =>
-      new Promise<void>(resolve => {
-        const image = new Image();
-        image.decoding = 'async';
-        image.onload = () => (image.decode ? image.decode().then(resolve, resolve) : resolve());
-        image.onerror = () => resolve();
-        image.src = src;
-      });
-    const timeout = new Promise<void>(resolve => setTimeout(resolve, 2400));
-    Promise.race([Promise.all(sources.map(load)), timeout]).then(() => {
-      if (cancelled) return;
-      const state = stateRef.current;
-      if (smooth) {
-        const previous = listRef.current;
-        const s = settingsRef.current;
-        if (!s.reduced && previous !== next) {
-          setLeaving(current => ({
-            id: (current?.id || 0) + 1,
-            items: previous,
-            delays: previous.map((_, index) => (Math.abs(wrap(index * s.step + state.angle)) / 180) * SWAP_SPREAD)
-          }));
-        }
-        setList(next);
-        wakeRef.current();
-        return;
+    const state = stateRef.current;
+    if (smooth) {
+      const previous = listRef.current;
+      const s = settingsRef.current;
+      if (!s.reduced && previous !== next) {
+        setLeaving(current => ({
+          id: (current?.id || 0) + 1,
+          items: previous,
+          delays: previous.map((_, index) => (Math.abs(wrap(index * s.step + state.angle)) / 180) * SWAP_SPREAD)
+        }));
       }
-      state.introDone = false;
-      state.intro = null;
-      setReady(true);
+      setList(next);
       wakeRef.current();
-    });
-    return () => {
-      cancelled = true;
-    };
+      return;
+    }
+
+    state.introDone = false;
+    state.intro = null;
+    setReady(true);
+    wakeRef.current();
   }, [sourcesKey]);
 
   useEffect(() => {
@@ -1018,24 +1002,30 @@ const CircularCarousel = forwardRef<CircularCarouselHandle, CircularCarouselProp
           className="circular-carousel__frame"
           style={{ height: axis === 'x' ? size : cardH, borderRadius: frameRadius }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             className="circular-carousel__photo"
             src={item.src}
             alt=""
             draggable={false}
             decoding="async"
+            loading="eager"
+            unoptimized
+            width={Math.max(1, Math.round(cardW))}
+            height={Math.max(1, Math.round(cardH))}
             style={photoStyle}
           />
           {gone && (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
+            <Image
               key={`leaving-${leaving.id}`}
               className="circular-carousel__photo circular-carousel__photo--leaving"
               src={gone.src}
               alt=""
               draggable={false}
               decoding="async"
+              loading="lazy"
+              unoptimized
+              width={Math.max(1, Math.round(cardW))}
+              height={Math.max(1, Math.round(cardH))}
               style={{ ...photoStyle, animationDelay: `${Math.round(leaving.delays[index])}ms` }}
             />
           )}

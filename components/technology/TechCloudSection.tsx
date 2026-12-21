@@ -56,7 +56,7 @@ export default function TechCloudSection() {
   ];
 
   return (
-    <section id="cloud-infrastructure" className="scroll-mt-28 py-24 md:py-32 px-6 lg:px-12 bg-white relative overflow-hidden border-b border-[rgba(47,107,255,0.08)]">
+    <section id="cloud-infrastructure" className="scroll-mt-28 section-spacing px-6 lg:px-12 bg-white relative overflow-hidden border-b border-[rgba(47,107,255,0.08)]">
       {/* Background Accent Glow */}
       <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-gradient-to-bl from-[#2F6BFF]/10 to-transparent rounded-full blur-[120px] pointer-events-none" />
 

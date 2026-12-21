@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import { motion, AnimatePresence } from "motion/react";
 import { Calendar, GraduationCap, Building2, Hand, Sparkles } from "lucide-react";
 import Stack from "@/components/ui/Stack";
 
@@ -49,7 +50,7 @@ export default function MouShowcase() {
   const activePartner = MOU_PARTNERS[activeIndex] ?? MOU_PARTNERS[0];
 
   return (
-    <section className="relative pt-6 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <section className="relative pt-6 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: Interactive Draggable Card Stack with Ambient Glow */}
@@ -69,10 +70,13 @@ export default function MouShowcase() {
                 onChange={(index: number) => setActiveIndex(index)}
                 cards={MOU_PARTNERS.map((item) => (
                   <div key={item.title} className="relative w-full h-full">
-                    <img
+                    <Image
                       src={item.image}
                       alt={`${item.title} MOU with Techomax Solution`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       draggable={false}
+                      className="object-cover"
                     />
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent p-5 text-white pointer-events-none">
                       <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-blue-300 mb-1">

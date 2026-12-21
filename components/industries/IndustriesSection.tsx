@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowRight,
@@ -67,11 +68,11 @@ function FeaturedIndustryCard({ industry }: { industry: IndustryData }) {
     >
       {/* Visual Half */}
       <div className="md:col-span-5 relative min-h-[220px] md:min-h-full bg-[#F4F7FD] overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={industry.coverImage}
           alt={`${industry.title} software platform`}
-          loading="lazy"
+          fill
+          sizes="(max-width: 768px) 100vw, 42vw"
           className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#040B16]/55 via-transparent to-transparent" />
@@ -147,11 +148,11 @@ function IndustryCard({ industry }: { industry: IndustryData }) {
     >
       {/* Visual Preview */}
       <div className="relative aspect-[16/10] w-full bg-[#F4F7FD] overflow-hidden border-b border-slate-100">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={industry.coverImage}
           alt={industry.title}
-          loading="lazy"
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent" />
@@ -258,7 +259,7 @@ export default function IndustriesSection() {
       <IndustriesHero />
 
       {/* 2. Industries Showcase Grid */}
-      <section className="py-20 md:py-28 px-4 sm:px-6 lg:px-12 bg-white relative">
+      <section className="section-spacing px-4 sm:px-6 lg:px-12 bg-white relative">
         <div className="max-w-[1360px] mx-auto">
           <SectionTitle
             subtitle="Sector Expertise"
@@ -351,7 +352,7 @@ export default function IndustriesSection() {
       <IndustryProjectShowcase />
 
       {/* 4. Domain Engineering Methodology & CTA */}
-      <section className="py-20 md:py-28 px-4 sm:px-6 lg:px-12 bg-white relative overflow-hidden">
+      <section className="section-spacing px-4 sm:px-6 lg:px-12 bg-white relative overflow-hidden">
         <WaveLinesBackground strokeColor="#123B8F" />
 
         <div className="max-w-[1360px] mx-auto relative z-10">

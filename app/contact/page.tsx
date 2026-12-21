@@ -22,7 +22,7 @@ export default function ContactPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
       />
-      <div className="min-h-screen bg-white text-[#111827] font-sans antialiased selection:bg-blue-600/20 selection:text-slate-800 overflow-clip">
+      <div className="bg-white text-[#111827] font-sans antialiased selection:bg-blue-600/20 selection:text-slate-800 overflow-clip">
         <ContactHero />
 
         <ContactSection />

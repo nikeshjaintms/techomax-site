@@ -98,7 +98,7 @@ export default function TechInnovationSection() {
   ];
 
   return (
-    <section id="innovation-future-tech" className="py-24 md:py-32 px-6 lg:px-12 bg-slate-50 text-slate-800 relative overflow-hidden border-b border-slate-200">
+    <section id="innovation-future-tech" className="section-spacing px-6 lg:px-12 bg-slate-50 text-slate-800 relative overflow-hidden border-b border-slate-200">
       {/* Ambient Radial Glowing Lights */}
       <div className="absolute top-1/4 left-1/3 w-[600px] h-[600px] bg-gradient-to-tr from-[#2F6BFF]/25 to-[#9333EA]/20 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 right-10 w-[500px] h-[500px] bg-gradient-to-l from-[#3CCBFF]/20 to-[#10B981]/15 rounded-full blur-[130px] pointer-events-none" />

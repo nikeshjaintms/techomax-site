@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { ChevronDown } from "lucide-react";
 
 interface ProcessStep {
@@ -22,7 +22,7 @@ export default function ProcessAccordion({ steps, title }: ProcessAccordionProps
   };
 
   return (
-    <section className="bg-slate-50 py-20 md:py-32 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
+    <section className="bg-slate-50 section-spacing px-4 sm:px-6 lg:px-12 relative overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[100px] pointer-events-none"></div>
       

@@ -16,7 +16,7 @@ export default function Container({
   return (
     <Component
       className={cn(
-        "max-w-[1400px] w-full mx-auto px-6 md:px-16 lg:px-20",
+        "content-container",
         className
       )}
     >

@@ -2,6 +2,7 @@
 
 import type { CSSProperties, FocusEvent, KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
+import { getImageProps } from 'next/image';
 import './InfiniteMenu.css';
 
 export interface InfiniteMenuItem {
@@ -349,8 +350,9 @@ const InfiniteMenu = ({
     let raf = 0;
     let timer = 0;
     let last = 0;
-    let visible = true;
+    let visible = false;
     let alive = true;
+    let deferredItems: InfiniteMenuItem[] | null = null;
 
     const layoutTiles = () => {
       const s = settingsRef.current;
@@ -401,10 +403,15 @@ const InfiniteMenu = ({
     };
 
     const loadItems = (list: InfiniteMenuItem[]) => {
+      if (!visible) {
+        deferredItems = list;
+        return;
+      }
+      deferredItems = null;
       const request = ++atlas.request;
       const total = Math.max(1, list.length);
       atlas.cells = Math.ceil(Math.sqrt(total));
-      atlas.cell = clamp(Math.floor(4096 / atlas.cells), 64, 512);
+      atlas.cell = clamp(Math.floor(2048 / atlas.cells), 128, 384);
       atlas.canvas.width = atlas.cells * atlas.cell;
       atlas.canvas.height = atlas.cells * atlas.cell;
       const ctx = atlas.canvas.getContext('2d');
@@ -418,6 +425,13 @@ const InfiniteMenu = ({
         const image = new Image();
         image.crossOrigin = 'anonymous';
         image.decoding = 'async';
+        const { props } = getImageProps({
+          src: item.image,
+          alt: item.title ?? '',
+          width: atlas.cell,
+          height: atlas.cell,
+          quality: 70,
+        });
         const done = () => {
           pending -= 1;
           if (pending <= 0) state.started = true;
@@ -453,7 +467,7 @@ const InfiniteMenu = ({
           if (!alive || request !== atlas.request) return;
           done();
         };
-        image.src = item?.image ?? '';
+        image.src = props.src;
       });
     };
 
@@ -820,10 +834,11 @@ const InfiniteMenu = ({
     const visibility = new IntersectionObserver(entries => {
       visible = entries.some(entry => entry.isIntersecting);
       if (visible) {
+        if (deferredItems) loadItems(deferredItems);
         last = 0;
         wake();
       }
-    });
+    }, { rootMargin: '200px' });
     visibility.observe(root);
     layoutTiles();
     resize();

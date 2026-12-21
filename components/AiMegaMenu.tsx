@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import { motion, Variants } from 'framer-motion';
+import { motion, Variants } from 'motion/react';
 
 interface AiMegaMenuProps {
   onSelectService: (page: string) => void;
@@ -91,7 +91,7 @@ export default function AiMegaMenu({
           {/* Left Content (3 Columns) */}
           <motion.div variants={itemVariants} className="lg:col-span-3 px-4 border-r border-[#1e344e] flex flex-col justify-between h-full pr-8">
             <div>
-              <h3 className="text-[32px] leading-tight text-white mb-6 font-serif tracking-wide" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>
+              <h3 className="text-[32px] leading-tight text-white mb-6 font-heading tracking-wide">
                 AI<br/>Implementation<br/>Framework
               </h3>
               <p className="text-[14px] text-slate-400 leading-relaxed font-medium">
@@ -105,7 +105,7 @@ export default function AiMegaMenu({
             
             {/* Discover & Align (1 Col) */}
             <motion.div variants={itemVariants} className="flex flex-col">
-              <h4 className="text-[20px] text-white font-serif mb-4 min-h-[56px] flex items-end leading-snug" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>Discover & Align</h4>
+              <h4 className="text-[20px] text-white font-heading mb-4 min-h-[56px] flex items-end leading-snug">Discover & Align</h4>
               <div className="w-full h-px bg-white mb-6"></div>
               <div className="flex flex-col gap-4">
                 {discoverItems.map((item, idx) => (
@@ -122,7 +122,7 @@ export default function AiMegaMenu({
 
             {/* Build & Implement (2 Cols) */}
             <motion.div variants={itemVariants} className="lg:col-span-2 flex flex-col">
-              <h4 className="text-[20px] text-white font-serif mb-4 min-h-[56px] flex items-end leading-snug" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>Build & Implement</h4>
+              <h4 className="text-[20px] text-white font-heading mb-4 min-h-[56px] flex items-end leading-snug">Build & Implement</h4>
               <div className="w-full h-px bg-white mb-6"></div>
               <div className="grid grid-cols-2 gap-x-8 gap-y-4">
                 <div className="flex flex-col gap-4">
@@ -152,7 +152,7 @@ export default function AiMegaMenu({
 
             {/* Optimize & Scale (1 Col) */}
             <motion.div variants={itemVariants} className="flex flex-col">
-              <h4 className="text-[20px] text-white font-serif mb-4 min-h-[56px] flex items-end leading-snug" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>Optimize & Scale</h4>
+              <h4 className="text-[20px] text-white font-heading mb-4 min-h-[56px] flex items-end leading-snug">Optimize & Scale</h4>
               <div className="w-full h-px bg-white mb-6"></div>
               <div className="flex flex-col gap-4">
                 {optimizeItems.map((item, idx) => (

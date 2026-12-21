@@ -15,7 +15,7 @@ export default function CTASection({ onStartProject }: { onStartProject?: () => 
     }
   };
   return (
-    <section className="py-16 md:py-[130px] px-4 sm:px-6 md:px-16 lg:px-20 relative bg-slate-50 overflow-hidden font-sans border-t border-blue-600/10">
+    <section className="section-spacing px-4 sm:px-6 md:px-16 lg:px-20 relative bg-slate-50 overflow-hidden font-sans border-t border-blue-600/10">
       {/* Concentric Wave Vector Background on Left Side */}
       <WaveLinesBackground strokeColor="#2563EB" />
 

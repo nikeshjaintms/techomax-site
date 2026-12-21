@@ -35,7 +35,7 @@ const values = [
 
 export default function CompanyValues() {
   return (
-    <section className="py-[140px] px-6 lg:px-12 relative bg-white overflow-hidden">
+    <section className="section-spacing px-6 lg:px-12 relative bg-white overflow-hidden">
       {/* Subtle blueprint grid */}
       <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
 

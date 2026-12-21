@@ -53,9 +53,9 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
   const featureIcons = [Target, Layers, Zap, Settings, ShieldCheck, Code, CheckCircle2];
 
   return (
-    <div className="flex flex-col min-h-screen pt-[80px] lg:pt-[118px] bg-white">
+    <div className="flex flex-col bg-white">
       {/* 1. Hero Section (Clean, No Image) */}
-      <section className="py-20 lg:py-28 px-6 lg:px-12 bg-[#040B16] relative overflow-hidden">
+      <section className="section-spacing px-6 lg:px-12 bg-[#040B16] relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:36px_36px] opacity-25 pointer-events-none" />
         <div className="absolute top-0 right-1/4 w-[420px] h-[420px] bg-blue-600/15 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-[380px] h-[380px] bg-cyan-500/10 rounded-full blur-[110px] pointer-events-none" />
@@ -110,7 +110,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
       </section>
 
       {/* 2. About & Metrics */}
-      <section className="py-20 lg:py-24 px-6 lg:px-12 bg-[#F8FAFC] border-b border-slate-200/80">
+      <section className="section-spacing px-6 lg:px-12 bg-[#F8FAFC] border-b border-slate-200/80">
         <div className="max-w-[1200px] mx-auto bg-white rounded-[2rem] p-8 sm:p-10 lg:p-14 border border-slate-200/80 shadow-[0_12px_40px_rgba(15,23,42,0.05)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left: About */}
@@ -164,6 +164,8 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
                   <img
                     src={project.image}
                     alt={project.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-auto max-h-[380px] object-contain rounded-xl bg-white"
                   />
                 </div>
@@ -190,7 +192,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
 
       {/* 4. The Challenge Cards */}
       {project.challenges && project.challenges.length > 0 && (
-        <section className="py-20 lg:py-24 bg-white px-6 lg:px-12 border-b border-slate-100">
+        <section className="section-spacing bg-white px-6 lg:px-12 border-b border-slate-100">
           <div className="max-w-[1200px] mx-auto">
             <div className="text-center mb-14">
               <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#3B82F6] mb-3">
@@ -213,7 +215,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
                     className="relative bg-white rounded-3xl p-7 border border-slate-200/90 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:border-blue-300 hover:shadow-[0_18px_40px_rgba(18,59,143,0.1)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden group"
                   >
                     <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#123B8F] via-[#3B82F6] to-cyan-400 opacity-75 group-hover:opacity-100 transition-opacity" />
-                    <span className="absolute top-4 right-5 text-4xl font-black font-heading text-slate-100 group-hover:text-blue-50 transition-colors select-none">
+                    <span className="absolute top-4 right-5 text-4xl font-black font-heading text-slate-200 group-hover:text-blue-100 transition-colors select-none">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <div className="w-13 h-13 bg-gradient-to-br from-[#F4F7FD] to-blue-50 text-[#123B8F] rounded-2xl flex items-center justify-center mb-5 border border-blue-100 shadow-xs group-hover:bg-blue-gradient group-hover:text-white transition-all duration-300 relative z-10">
@@ -222,7 +224,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
                     <h3 className="text-slate-900 font-bold text-lg mb-2 font-heading relative z-10">
                       {challenge.title}
                     </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed relative z-10">
+                    <p className="text-slate-600 text-base leading-relaxed relative z-10">
                       {challenge.description}
                     </p>
                   </div>
@@ -235,7 +237,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
 
       {/* 5. Our Solution (Core Features) */}
       {project.features && project.features.length > 0 && (
-        <section className="py-20 lg:py-24 bg-[#F8FAFC] px-6 lg:px-12 border-b border-slate-200/70">
+        <section className="section-spacing bg-[#F8FAFC] px-6 lg:px-12 border-b border-slate-200/70">
           <div className="max-w-[1200px] mx-auto">
             <div className="text-center mb-14">
               <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#3B82F6] mb-3">
@@ -268,7 +270,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
                       <h3 className="text-slate-900 font-bold text-base sm:text-lg mb-1.5 font-heading group-hover:text-[#123B8F] transition-colors">
                         {title}
                       </h3>
-                      <p className="text-slate-600 text-sm leading-relaxed">{desc}</p>
+                      <p className="text-slate-600 text-base leading-relaxed">{desc}</p>
                     </div>
                   </div>
                 );
@@ -280,7 +282,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
 
       {/* 5b. Project Highlights */}
       {project.highlights && project.highlights.length > 0 && (
-        <section className="py-16 lg:py-20 bg-[#040B16] px-6 lg:px-12 relative overflow-hidden">
+        <section className="section-spacing bg-[#040B16] px-6 lg:px-12 relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:32px_32px] opacity-25 pointer-events-none" />
           <div className="max-w-[1200px] mx-auto relative z-10">
             <div className="text-center mb-12">
@@ -317,7 +319,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
 
       {/* 6. Implementation Workflow */}
       {project.workflow && project.workflow.length > 0 && (
-        <section className="py-20 lg:py-24 bg-white px-6 lg:px-12">
+        <section className="section-spacing bg-white px-6 lg:px-12">
           <div className="max-w-[1200px] mx-auto">
             <div className="text-center mb-14">
               <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#3B82F6] mb-3">
@@ -366,24 +368,24 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
 
       {/* 7. Tech Stack Banner */}
       {project.technologies && project.technologies.length > 0 && (
-        <section className="py-14 bg-[#F4F7FD] px-6 lg:px-12 border-y border-[rgba(18,59,143,0.08)]">
-          <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3 shrink-0">
-              <div className="w-10 h-10 rounded-xl bg-[#123B8F] text-white flex items-center justify-center">
+        <section className="section-spacing-sm bg-[#F4F7FD] px-6 lg:px-12 border-y border-[rgba(18,59,143,0.08)]">
+          <div className="max-w-[1200px] mx-auto">
+            <div className="flex items-center justify-center gap-3 mb-8">
+              <div className="w-10 h-10 rounded-xl bg-[#123B8F] text-white flex items-center justify-center shrink-0">
                 <Code size={20} />
               </div>
               <h3 className="text-xl lg:text-2xl font-black text-slate-900 font-heading">
                 Tech Stack
               </h3>
             </div>
-            <div className="flex flex-wrap justify-center md:justify-end gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3">
               {project.technologies.map((tech, i) => (
-                <span
+                <div
                   key={i}
-                  className="px-4 py-2 rounded-full bg-white border border-[rgba(18,59,143,0.12)] text-[#123B8F] font-semibold text-sm shadow-xs"
+                  className="min-h-12 flex items-center justify-center text-center px-3 py-2.5 rounded-xl bg-white border border-[rgba(18,59,143,0.12)] text-[#123B8F] font-semibold text-sm shadow-xs"
                 >
                   {tech}
-                </span>
+                </div>
               ))}
             </div>
           </div>
@@ -391,7 +393,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
       )}
 
       {/* 8. Results & Role */}
-      <section className="py-20 lg:py-24 bg-white px-6 lg:px-12">
+      <section className="section-spacing bg-white px-6 lg:px-12">
         <div className="max-w-[1000px] mx-auto text-center">
           <div className="bg-[#040B16] rounded-[2.5rem] p-10 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl border border-slate-800">
             <div className="absolute top-0 right-0 w-72 h-72 bg-blue-600/20 rounded-full blur-[100px] pointer-events-none" />
@@ -433,7 +435,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
       </section>
 
       {/* 9. Final CTA Block */}
-      <section className="py-24 bg-gradient-to-br from-slate-900 via-[#0B1E3D] to-slate-900 text-white px-6 lg:px-12 relative overflow-hidden">
+      <section className="section-spacing bg-gradient-to-br from-slate-900 via-[#0B1E3D] to-slate-900 text-white px-6 lg:px-12 relative overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:2rem_2rem] opacity-30 pointer-events-none" />
         <div className="max-w-[900px] mx-auto text-center relative z-10">
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black font-heading text-white mb-6 leading-tight">

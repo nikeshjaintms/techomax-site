@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import type { PortfolioItem } from "@/data/portfolio";
 
@@ -24,11 +25,11 @@ export default function IndustryProjectCard({
     <article className="group bg-white rounded-[24px] border border-[rgba(18,59,143,0.09)] shadow-[0_6px_28px_rgba(18,59,143,0.04)] hover:border-blue-400/50 hover:shadow-[0_18px_42px_rgba(18,59,143,0.1)] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col h-full">
       {/* Actual Project Visual */}
       <div className="relative aspect-[16/10] w-full bg-[#F4F7FD] overflow-hidden border-b border-slate-100">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={project.image}
           alt={project.title}
-          loading="lazy"
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/25 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity pointer-events-none" />

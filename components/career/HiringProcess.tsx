@@ -46,7 +46,7 @@ export default function HiringProcess() {
   ];
 
   return (
-    <section className="py-20 lg:py-32 bg-slate-50 font-sans relative overflow-hidden">
+    <section className="section-spacing bg-slate-50 font-sans relative overflow-hidden">
       {/* Background accents */}
       <div className="absolute inset-0 bg-grid-pattern opacity-50 pointer-events-none" />
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[300px] bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />

@@ -2,19 +2,27 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { PORTFOLIO_ITEMS } from "@/data/portfolio";
 import SectionTitle from "@/components/common/SectionTitle";
-import CircularCarousel, { type CircularCarouselHandle } from "@/components/ui/CircularCarousel";
+import type { CircularCarouselHandle } from "@/components/ui/CircularCarousel";
+
+const CircularCarousel = dynamic(
+  () => import("@/components/ui/CircularCarousel"),
+  { ssr: false }
+);
 
 export default function PortfolioCarousel() {
   const router = useRouter();
   const carouselRef = useRef<CircularCarouselHandle | null>(null);
+  const carouselStageRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [cardWidth, setCardWidth] = useState(300);
+  const [shouldLoadCarousel, setShouldLoadCarousel] = useState(true);
 
   useEffect(() => {
     const updateCardWidth = () => {
@@ -31,10 +39,33 @@ export default function PortfolioCarousel() {
     return () => window.removeEventListener("resize", updateCardWidth);
   }, []);
 
+  useEffect(() => {
+    const stage = carouselStageRef.current;
+    if (!stage) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setShouldLoadCarousel(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadCarousel(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+
   const carouselItems = useMemo(
     () =>
       PORTFOLIO_ITEMS.map((project) => ({
-        src: project.image,
+        src: `/images/case-studies/carousel/${project.image
+          .slice(project.image.lastIndexOf("/") + 1)
+          .replace(/\.[^.]+$/, ".webp")}`,
         alt: project.title,
         title: project.title,
         subtitle: project.category,
@@ -51,7 +82,7 @@ export default function PortfolioCarousel() {
   const secondaryTitle = titleParts.slice(1).join(" — ");
 
   return (
-    <section className="py-24 md:py-32 bg-[#F8FAFC] bg-blueprint-lines relative overflow-hidden border-t border-[rgba(18,59,143,0.06)]">
+    <section className="section-spacing bg-[#F8FAFC] bg-blueprint-lines relative overflow-hidden border-t border-[rgba(18,59,143,0.06)]">
       {/* Subtle Ambient Brand Orbs matching Home Hero */}
       <div
         aria-hidden="true"
@@ -80,38 +111,40 @@ export default function PortfolioCarousel() {
       </div>
 
       {/* 3D Circular Carousel Stage with Prev/Next Controls */}
-      <div className="relative max-w-[1440px] mx-auto z-10">
+      <div ref={carouselStageRef} className="relative max-w-[1440px] mx-auto z-10">
         <div className="relative w-full h-[340px] sm:h-[400px] lg:h-[450px]">
-          <CircularCarousel
-            ref={carouselRef}
-            items={carouselItems}
-            preset="cylinder"
-            intro="rise"
-            autoplay="step"
-            interval={4}
-            snap
-            pauseOnHover
-            focusOnClick
-            cardWidth={cardWidth}
-            aspectRatio={1.35}
-            gap={cardWidth < 260 ? 28 : 42}
-            tilt={-4}
-            depthFade={0.5}
-            fadeColor="#F8FAFC"
-            innerShade={0.42}
-            activeScale={1.2}
-            activeLift={10}
-            inactiveFade={0.18}
-            cornerRadius={18}
-            captions={false}
-            onChange={setActiveIndex}
-            onItemClick={(_, index) => {
-              const clicked = PORTFOLIO_ITEMS[index];
-              if (clicked && index === activeIndex) {
-                router.push(`/case-studies/${clicked.id}`);
-              }
-            }}
-          />
+          {shouldLoadCarousel && (
+            <CircularCarousel
+              ref={carouselRef}
+              items={carouselItems}
+              preset="cylinder"
+              intro="rise"
+              autoplay="step"
+              interval={4}
+              snap
+              pauseOnHover
+              focusOnClick
+              cardWidth={cardWidth}
+              aspectRatio={1.35}
+              gap={cardWidth < 260 ? 28 : 42}
+              tilt={-4}
+              depthFade={0.5}
+              fadeColor="#F8FAFC"
+              innerShade={0.42}
+              activeScale={1.2}
+              activeLift={10}
+              inactiveFade={0.18}
+              cornerRadius={18}
+              captions={false}
+              onChange={setActiveIndex}
+              onItemClick={(_, index) => {
+                const clicked = PORTFOLIO_ITEMS[index];
+                if (clicked && index === activeIndex) {
+                  router.push(`/case-studies/${clicked.id}`);
+                }
+              }}
+            />
+          )}
 
           {/* Soft grounded shadow directly beneath the popped-up center card */}
           <div

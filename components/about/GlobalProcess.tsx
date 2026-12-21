@@ -52,7 +52,7 @@ export default function GlobalProcess() {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <section className="py-[140px] px-6 lg:px-12 relative bg-white overflow-hidden">
+    <section className="section-spacing px-6 lg:px-12 relative bg-white overflow-hidden">
       {/* Background blueprint lines */}
       <div className="absolute inset-0 bg-blueprint-lines opacity-40 pointer-events-none" />
 

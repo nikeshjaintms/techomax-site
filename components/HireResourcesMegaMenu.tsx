@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 interface HireResourcesMegaMenuProps {
   onSelectResource: (page: string) => void;
@@ -99,7 +99,7 @@ export default function HireResourcesMegaMenu({
           {/* Left Content (3 Columns) */}
           <motion.div variants={itemVariants} className="lg:col-span-3 px-4 border-r border-[#1e344e] flex flex-col justify-between h-full pr-8">
             <div>
-              <h3 className="text-[32px] leading-tight text-white mb-6 font-serif tracking-wide" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>
+              <h3 className="text-[32px] leading-tight text-white mb-6 font-heading tracking-wide">
                 Hire Dedicated<br/>Developers
               </h3>
               <p className="text-[14px] text-slate-400 leading-relaxed font-medium">
@@ -112,7 +112,7 @@ export default function HireResourcesMegaMenu({
           <div className="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 px-8 content-start">
             {categories.map((cat, index) => (
               <motion.div key={cat.title} variants={itemVariants} className="flex flex-col">
-                <h4 className="text-[20px] text-white font-serif mb-4 min-h-[56px] flex items-end leading-snug" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>{cat.title}</h4>
+                <h4 className="text-[20px] text-white font-heading mb-4 min-h-[56px] flex items-end leading-snug">{cat.title}</h4>
                 <div className="w-full h-px bg-white/30 mb-6"></div>
                 <div className="flex flex-col gap-4">
                   {cat.items.map((item, idx) => (

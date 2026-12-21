@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'motion/react';
 import { Target, Eye, Compass, Play } from 'lucide-react';
@@ -36,7 +37,7 @@ function CountUpNumber({ target, suffix }: { target: number; suffix: string }) {
 
 export default function MissionAndVision() {
   return (
-    <section className="pt-24 pb-24 bg-slate-50 relative overflow-hidden">
+    <section className="section-spacing bg-slate-50 relative overflow-hidden">
       
       {/* 1. How We Got Here (Stats) */}
       <div className="max-w-[1000px] mx-auto px-6 text-center mb-16 relative z-10">
@@ -105,9 +106,11 @@ export default function MissionAndVision() {
 
       {/* 2. Banner Image */}
       <div className="w-full h-[400px] relative mt-10 z-10">
-         <img 
+         <Image
            src="/images/modern_office_techomax.png" 
            alt="Techomax Office" 
+           fill
+           sizes="100vw"
            className="w-full h-full object-cover"
          />
          <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
@@ -135,7 +138,7 @@ export default function MissionAndVision() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="relative glass-card rounded-2xl p-8 pt-10 border-b-4 border-blue-600 flex flex-col mt-4 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_40px_rgba(18,59,143,0.1)]"
+            className="relative glass-card rounded-2xl p-8 pt-10 border-b-4 border-blue-600 flex flex-col items-start text-left mt-4 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_40px_rgba(18,59,143,0.1)]"
           >
             {/* Vertical Line going UP into the banner */}
             <div className="absolute -top-12 left-1/2 w-[1px] h-12 bg-slate-800/20" />
@@ -158,7 +161,7 @@ export default function MissionAndVision() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="relative glass-card rounded-2xl p-8 pt-10 border-b-4 border-[#6EA8FF] flex flex-col mt-4 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_40px_rgba(18,59,143,0.1)]"
+            className="relative glass-card rounded-2xl p-8 pt-10 border-b-4 border-[#6EA8FF] flex flex-col items-start text-left mt-4 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_40px_rgba(18,59,143,0.1)]"
           >
             {/* Vertical Line going UP into the banner */}
             <div className="absolute -top-12 left-1/2 w-[1px] h-12 bg-slate-800/20" />
@@ -181,7 +184,7 @@ export default function MissionAndVision() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="relative glass-card rounded-2xl p-8 pt-10 border-b-4 border-[#123B8F] flex flex-col mt-4 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_40px_rgba(18,59,143,0.1)]"
+            className="relative glass-card rounded-2xl p-8 pt-10 border-b-4 border-[#123B8F] flex flex-col items-start text-left mt-4 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_16px_40px_rgba(18,59,143,0.1)]"
           >
             {/* Vertical Line going UP into the banner */}
             <div className="absolute -top-12 left-1/2 w-[1px] h-12 bg-slate-800/20" />

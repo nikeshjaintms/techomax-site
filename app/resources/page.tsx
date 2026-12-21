@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowRight, Calendar, Clock, BookOpen } from "lucide-react";
 import { PORTFOLIO_ITEMS } from "@/data/portfolio";
@@ -23,10 +24,10 @@ export default function ResourcesPage() {
   return (
     <div className="flex flex-col min-h-screen pt-[80px] lg:pt-[118px] bg-white">
       {/* Premium Hero */}
-      <section className="py-20 lg:py-28 px-6 lg:px-12 relative overflow-hidden bg-white">
+      <section className="section-spacing px-6 lg:px-12 relative overflow-hidden bg-white">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-blue-50 to-transparent rounded-full blur-[100px] pointer-events-none" />
         
-        <div className="max-w-[1400px] mx-auto relative z-10 text-center max-w-4xl mx-auto mb-16">
+        <div className="max-w-4xl mx-auto relative z-10 text-center mb-16">
           <span className="section-subtitle justify-center">
             <span className="w-2 h-2 rounded-full bg-blue-600 inline-block mr-1" />
             INSIGHTS & RESOURCES
@@ -44,9 +45,12 @@ export default function ResourcesPage() {
           <div className="max-w-[1400px] mx-auto mb-20">
             <Link href={`/case-studies/${featuredArticle.id}`} className="group flex flex-col lg:flex-row bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-xl hover:border-blue-100 transition-all duration-500">
               <div className="lg:w-3/5 h-64 sm:h-96 lg:h-auto relative overflow-hidden">
-                <img 
-                  src={featuredArticle.image} 
+                <Image
+                  src={featuredArticle.image}
                   alt={featuredArticle.title} 
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 60vw"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
               </div>
@@ -92,9 +96,11 @@ export default function ResourcesPage() {
               >
                 <Link href={`/case-studies/${article.id}`} className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-lg hover:border-blue-100 transition-all duration-500 h-full">
                   <div className="h-56 relative overflow-hidden">
-                    <img 
-                      src={article.image} 
+                    <Image
+                      src={article.image}
                       alt={article.title} 
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
                     <div className="absolute top-4 left-4 z-20">

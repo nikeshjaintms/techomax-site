@@ -71,7 +71,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="py-20 md:py-28 px-6 md:px-16 lg:px-20 relative bg-white overflow-hidden">
+    <section className="section-spacing px-6 md:px-16 lg:px-20 relative bg-white overflow-hidden">
       {/* Decorative background shape */}
       <div className="absolute inset-0 bg-blueprint-lines opacity-10 pointer-events-none" />
 
@@ -79,10 +79,10 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Information */}
           <div className="lg:col-span-5 flex flex-col items-start text-slate-800">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-heading mb-8 leading-tight">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-heading mb-8 leading-[1.12] text-slate-900">
               We believe finding the right partner should be as simple as possible.
             </h2>
-            <p className="text-lg text-slate-500 mb-8 font-medium">
+            <p className="text-base md:text-lg text-slate-600 mb-8 leading-relaxed font-medium">
               Here's what happens next:
             </p>
 
@@ -151,7 +151,7 @@ export default function ContactSection() {
                 <h3 className="text-2xl sm:text-3xl font-bold font-heading text-slate-800 mb-2">
                 Talk to us about your goals
               </h3>
-              <p className="text-sm text-slate-500 mb-8">
+              <p className="text-sm sm:text-base text-slate-600 mb-8 leading-relaxed">
                 Complete the form below and discover how we can help you.
               </p>
 
@@ -181,7 +181,7 @@ export default function ContactSection() {
                     <div>
                       <label
                         htmlFor="firstName"
-                        className="block text-xs font-bold text-slate-500 mb-2"
+                        className="block text-sm font-semibold text-slate-700 mb-2"
                       >
                         First Name <span className="text-red-500">*</span>
                       </label>
@@ -200,7 +200,7 @@ export default function ContactSection() {
                     <div>
                       <label
                         htmlFor="lastName"
-                        className="block text-xs font-bold text-slate-500 mb-2"
+                        className="block text-sm font-semibold text-slate-700 mb-2"
                       >
                         Last Name <span className="text-red-500">*</span>
                       </label>
@@ -220,7 +220,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-xs font-bold text-slate-500 mb-2"
+                      className="block text-sm font-semibold text-slate-700 mb-2"
                     >
                       Work Email <span className="text-red-500">*</span>
                     </label>
@@ -242,7 +242,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="topic"
-                      className="block text-xs font-bold text-slate-500 mb-2"
+                      className="block text-sm font-semibold text-slate-700 mb-2"
                     >
                       What do you want to discuss? <span className="text-red-500">*</span>
                     </label>
@@ -268,7 +268,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="message"
-                      className="block text-xs font-bold text-slate-500 mb-2"
+                      className="block text-sm font-semibold text-slate-700 mb-2"
                     >
                       Message <span className="text-red-500">*</span>
                     </label>
@@ -287,7 +287,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="howDidYouHear"
-                      className="block text-xs font-bold text-slate-500 mb-2"
+                      className="block text-sm font-semibold text-slate-700 mb-2"
                     >
                       How did you hear about us?
                     </label>

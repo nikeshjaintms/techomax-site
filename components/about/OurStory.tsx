@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { motion } from 'motion/react';
 
 const milestones = [
@@ -10,7 +11,7 @@ const milestones = [
 
 export default function OurStory() {
   return (
-    <section id="story-timeline" className="py-20 md:py-28 px-6 md:px-16 lg:px-20 bg-white overflow-hidden">
+    <section id="story-timeline" className="section-spacing px-6 md:px-16 lg:px-20 bg-white overflow-hidden">
       <div className="max-w-[1320px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           
@@ -23,9 +24,12 @@ export default function OurStory() {
             className="flex justify-center"
           >
             <div className="w-full max-w-[500px]">
-              <img
+              <Image
                 src="/images/business_idea_illustration.png"
                 alt="Business Idea Illustration"
+                width={1024}
+                height={1024}
+                sizes="(max-width: 500px) 100vw, 500px"
                 className="w-full h-auto object-contain"
               />
             </div>

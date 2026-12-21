@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { PORTFOLIO_ITEMS } from '@/data/portfolio';
 
@@ -67,7 +67,7 @@ export default function ResourcesMegaMenu({
           {/* Left Content (3 Columns) */}
           <motion.div variants={itemVariants} className="lg:col-span-3 px-4 border-r border-[#1e344e] flex flex-col justify-between h-full pr-8">
             <div>
-              <h3 className="text-[32px] leading-tight text-white mb-6 font-serif tracking-wide" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>
+              <h3 className="text-[32px] leading-tight text-white mb-6 font-heading tracking-wide">
                 Knowledge<br/>Base
               </h3>
               <p className="text-[14px] text-slate-400 leading-relaxed font-medium">
@@ -81,7 +81,7 @@ export default function ResourcesMegaMenu({
             
             {/* Quick Links (4 cols) */}
             <motion.div variants={itemVariants} className="lg:col-span-4 flex flex-col">
-               <h4 className="text-[20px] text-white font-serif mb-4" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>Explore Resources</h4>
+               <h4 className="text-[20px] text-white font-heading mb-4">Explore Resources</h4>
                <div className="w-full h-px bg-white/30 mb-6"></div>
                <div className="flex flex-col gap-4">
                   {menuLinks.map((link) => (
@@ -98,7 +98,7 @@ export default function ResourcesMegaMenu({
 
             {/* Featured Articles (8 cols) */}
             <motion.div variants={itemVariants} className="lg:col-span-8 flex flex-col">
-               <h4 className="text-[20px] text-white font-serif mb-4" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>Featured Insights</h4>
+               <h4 className="text-[20px] text-white font-heading mb-4">Featured Insights</h4>
                <div className="w-full h-px bg-white/30 mb-6"></div>
                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {featuredProjects.map((project, idx) => (
@@ -111,6 +111,8 @@ export default function ResourcesMegaMenu({
                         <img 
                           src={project.image} 
                           alt={project.title} 
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"
                         />
                       </div>

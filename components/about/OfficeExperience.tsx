@@ -140,7 +140,7 @@ const OFFICE_GALLERY_ITEMS: InfiniteMenuItem[] = [
 
 export default function OfficeExperience() {
   return (
-    <section className="py-16 md:py-28 bg-[#040B16] relative overflow-hidden border-y border-white/10">
+    <section className="section-spacing bg-[#040B16] relative overflow-hidden border-y border-white/10">
       {/* Subtle Ambient Glows */}
       <div
         aria-hidden="true"

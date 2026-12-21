@@ -1,5 +1,6 @@
 "use client";
 import React from 'react';
+import Image from "next/image";
 import { motion } from 'motion/react';
 import {
   Sparkles,
@@ -54,7 +55,7 @@ export default function CareerCulture() {
   return (
     <section
       id="why-join-us"
-      className="py-20 lg:py-32 bg-slate-50 font-sans relative overflow-hidden"
+      className="section-spacing bg-slate-50 font-sans relative overflow-hidden"
     >
       {/* Subtle Blueprint grid background */}
       <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
@@ -74,9 +75,11 @@ export default function CareerCulture() {
             >
               {/* Main Image Container */}
               <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-800">
-                <img
+                <Image
                   src="/images/team_culture_office.png"
                   alt="Techomax Office & Team Culture"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-800/80 via-[#081B4B]/20 to-transparent" />

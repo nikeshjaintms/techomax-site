@@ -1,6 +1,7 @@
 "use client";
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
@@ -158,7 +159,7 @@ export default function WebsiteDevelopmentPage({
 
 
       {/* ── SERVICE SECTIONS ─────────────────────────────────────────── */}
-      <section className="py-10 md:py-16">
+      <section className="section-spacing-sm">
         <div className="max-w-[1280px] mx-auto px-6 lg:px-12 space-y-6 md:space-y-10">
           {SECTIONS.map((sec, idx) => {
             const isRight = sec.align === 'right';
@@ -177,11 +178,13 @@ export default function WebsiteDevelopmentPage({
                 <div className={`grid grid-cols-1 lg:grid-cols-2 items-center gap-0`}>
                   {/* Image */}
                   <div className={`relative min-h-[300px] sm:min-h-[400px] lg:min-h-[100%] h-full flex items-center justify-center bg-gray-100 order-1 ${isRight ? 'lg:order-2' : 'lg:order-1'}`}>
-                    <img
+                    <Image
                       src={sec.image}
                       alt={sec.title}
                       onError={(e) => { e.currentTarget.style.opacity = '0.5'; }}
-                      className="absolute inset-0 w-full h-full object-cover object-center"
+                      fill
+                      sizes="(max-width: 1023px) 100vw, 50vw"
+                      className="object-cover object-center"
                     />
                   </div>
 
@@ -215,7 +218,7 @@ export default function WebsiteDevelopmentPage({
       </section>
 
       {/* ── PREMIUM CTA ──────────────────────────────────────────────── */}
-      <section className="py-24 px-6 lg:px-12">
+      <section className="section-spacing px-6 lg:px-12">
         <div className="max-w-[1000px] mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

@@ -138,7 +138,7 @@ export default function TechIndustriesSection() {
   const activeIndustry = INDUSTRIES_DATA.find((item) => item.id === activeTab) || INDUSTRIES_DATA[0];
 
   return (
-    <section id="industry-technologies" className="py-24 md:py-32 px-6 lg:px-12 bg-slate-50 relative overflow-hidden border-b border-[rgba(47,107,255,0.08)]">
+    <section id="industry-technologies" className="section-spacing px-6 lg:px-12 bg-slate-50 relative overflow-hidden border-b border-[rgba(47,107,255,0.08)]">
       {/* Decorative Glow */}
       <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-gradient-to-l from-[#2F6BFF]/10 to-transparent rounded-full blur-[100px] pointer-events-none" />
 

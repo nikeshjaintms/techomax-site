@@ -101,7 +101,7 @@ export default function TechAiMlSection() {
   ];
 
   return (
-    <section id="ai-ml-technologies" className="py-24 md:py-32 px-6 lg:px-12 bg-slate-900 relative overflow-hidden border-b border-slate-800">
+    <section id="ai-ml-technologies" className="section-spacing px-6 lg:px-12 bg-slate-900 relative overflow-hidden border-b border-slate-800">
       {/* Ambient Glows */}
       <div className="absolute -top-40 -right-40 w-96 h-96 bg-gradient-to-br from-[#2F6BFF]/20 to-[#3CCBFF]/20 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-[#10A37F]/20 to-[#059669]/20 rounded-full blur-[120px] pointer-events-none" />

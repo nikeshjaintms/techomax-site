@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
+import Image from "next/image";
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Star,
@@ -69,7 +70,7 @@ export default function CareerTestimonials() {
   const activeTestimonial = testimonials[currentIndex];
 
   return (
-    <section className="py-20 lg:py-32 bg-white font-sans relative overflow-hidden">
+    <section className="section-spacing bg-white font-sans relative overflow-hidden">
       {/* Subtle Blueprint Grid pattern */}
       <div className="absolute inset-0 bg-dot-pattern opacity-50 pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-[450px] h-[450px] bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
@@ -113,9 +114,12 @@ export default function CareerTestimonials() {
                 {/* Employee Avatar + Rating */}
                 <div className="flex flex-col items-center text-center shrink-0">
                   <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-[#2F6BFF] via-[#3CCBFF] to-slate-800 shadow-md mb-4">
-                    <img
+                    <Image
                       src={activeTestimonial.avatarUrl}
                       alt={activeTestimonial.name}
+                      width={112}
+                      height={112}
+                      sizes="112px"
                       className="w-full h-full object-cover rounded-full bg-slate-800"
                     />
                   </div>

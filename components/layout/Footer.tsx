@@ -101,7 +101,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="site-footer text-white pt-14 md:pt-16 relative overflow-hidden rounded-t-[32px] md:rounded-t-[48px] mt-10 shadow-2xl"
+      className="site-footer text-white pt-14 md:pt-16 relative overflow-hidden rounded-t-[32px] md:rounded-t-[48px] shadow-2xl"
       style={{
         background:
           "linear-gradient(145deg, #050b14 0%, #0a1930 50%, #0f2547 100%)",
@@ -114,7 +114,7 @@ export default function Footer() {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 left-10 w-[400px] h-[400px] bg-[#FF8C2A]/5 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="site-footer__container max-w-[1440px] w-full mx-auto px-6 md:px-12 lg:px-16 relative z-10 pb-8">
+      <div className="site-footer__container content-container relative z-10 pb-8">
         {/* Main Grid */}
         <div className="site-footer__grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-10">
           {/* Brand & Contact Column */}

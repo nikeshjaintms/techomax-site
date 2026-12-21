@@ -42,7 +42,7 @@ export default function TestimonialsSection() {
   };
 
   return (
-    <section className="py-24 px-6 lg:px-12 bg-white border-t border-[rgba(18,59,143,0.06)] font-sans">
+    <section className="section-spacing px-6 lg:px-12 bg-white border-t border-[rgba(18,59,143,0.06)] font-sans">
       <div className="max-w-[1000px] mx-auto">
         <div className="text-center mb-16 flex flex-col items-center">
           <div className="section-subtitle justify-center mb-4">Testimonials</div>

@@ -159,7 +159,7 @@ const SERVICE_SECTIONS: ServiceSectionData[] = [
 
 export default function FourServiceCategories({ onSelectService }: FourServiceCategoriesProps) {
   return (
-    <section className="py-24 md:py-32 bg-slate-50/60 relative overflow-visible font-sans">
+    <section className="section-spacing bg-slate-50/60 relative overflow-visible font-sans">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-12 space-y-24 md:space-y-32">
         {SERVICE_SECTIONS.map((section, idx) => {
           return (

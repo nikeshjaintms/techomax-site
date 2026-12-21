@@ -262,7 +262,7 @@ export default function TechStackExplorer() {
   const activeItems = explorerData[activeTab] || [];
 
   return (
-    <section id="stack-explorer" className="py-24 md:py-32 px-6 lg:px-12 bg-white relative overflow-hidden border-b border-[rgba(41,98,255,0.08)]">
+    <section id="stack-explorer" className="section-spacing px-6 lg:px-12 bg-white relative overflow-hidden border-b border-[rgba(41,98,255,0.08)]">
       {/* Subtle Background Accent */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-[#F8FAFF] to-transparent pointer-events-none -z-10" />
 

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from "motion/react";
 import { ArrowRight, Sparkles } from "lucide-react";
@@ -43,6 +44,8 @@ const AnimatedText = ({ text }: { text: string }) => {
 
 export default function Hero() {
   const [keywordIdx, setKeywordIdx] = useState(0);
+  const [posterLoaded, setPosterLoaded] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const containerRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -118,17 +121,34 @@ export default function Hero() {
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           className="absolute -inset-10"
         >
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover object-bottom opacity-100 mix-blend-multiply"
+          <Image
+            src="/images/home-hero-poster.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            unoptimized
+            onLoad={() => setPosterLoaded(true)}
+            className={`object-cover object-bottom mix-blend-multiply ${videoReady ? "opacity-0" : "opacity-100"}`}
             style={{
               WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, transparent 25%, black 50%, black 100%)',
               maskImage: 'linear-gradient(to bottom, transparent 0%, transparent 25%, black 50%, black 100%)'
             }}
-            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260603_132049_036591b8-6e92-4760-b94c-a7ea6eef315c.mp4"
+          />
+          <video
+            autoPlay={!shouldReduceMotion && posterLoaded}
+            loop
+            muted
+            playsInline
+            preload={shouldReduceMotion || !posterLoaded ? "none" : "metadata"}
+            poster="/images/home-hero-poster.webp"
+            onLoadedData={() => setVideoReady(true)}
+            className={`w-full h-full object-cover object-bottom transition-opacity duration-200 mix-blend-multiply ${videoReady ? "opacity-100" : "opacity-0"}`}
+            style={{
+              WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, transparent 25%, black 50%, black 100%)',
+              maskImage: 'linear-gradient(to bottom, transparent 0%, transparent 25%, black 50%, black 100%)'
+            }}
+            src={!shouldReduceMotion && posterLoaded ? "/home-hero.mp4" : undefined}
           />
         </motion.div>
       </motion.div>

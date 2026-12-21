@@ -1,5 +1,6 @@
 "use client";
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 
@@ -35,7 +36,7 @@ export default function CareerHero({
   };
 
   return (
-    <section className="relative flex items-center min-h-[580px] md:min-h-[660px] lg:min-h-[700px] w-full pt-[160px] md:pt-[180px] pb-16 overflow-hidden font-sans bg-slate-900">
+    <section className="relative flex items-center min-h-[520px] md:min-h-[560px] lg:min-h-[600px] w-full pt-[112px] md:pt-[130px] lg:pt-[150px] pb-14 md:pb-16 overflow-hidden font-sans bg-slate-900">
       {/* Background Image & Parallax Effect matching AboutHero & ServicesHero */}
       <motion.div
         className="absolute inset-0 z-0"
@@ -43,9 +44,13 @@ export default function CareerHero({
         animate={{ scale: 1 }}
         transition={{ duration: 1.5, ease: 'easeOut' }}
       >
-        <div 
-          className="w-full h-full bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url('/images/hero_team_laptop.jpg')` }}
+        <Image
+          src="/images/hero_team_laptop.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
         />
 
         {/* Premium Overlay: Navy gradient from left to right */}

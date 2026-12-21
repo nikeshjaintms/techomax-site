@@ -34,7 +34,7 @@ export default function AiSolutionsSection({
 }: AiSolutionsSectionProps) {
 
   return (
-    <section className="bg-slate-50 py-20 md:py-24 px-4 sm:px-6 lg:px-12 relative">
+    <section className="bg-slate-50 section-spacing px-4 sm:px-6 lg:px-12 relative">
       <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-24 relative z-10">
 
         {/* Left Content - ~40% width */}
@@ -55,6 +55,8 @@ export default function AiSolutionsSection({
               <img
                 src={imageSrc}
                 alt={sectionTitle}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-contain rounded-[24px] transform hover:scale-105 transition-transform duration-1000 ease-out"
               />
             </div>

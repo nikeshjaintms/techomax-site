@@ -33,7 +33,7 @@ export default function EngagementModelsSection() {
   ];
 
   return (
-    <section className="py-24 px-6 lg:px-12 bg-slate-50 relative overflow-hidden">
+    <section className="section-spacing px-6 lg:px-12 bg-slate-50 relative overflow-hidden">
       <div className="max-w-[1400px] mx-auto">
         <div className="text-center mb-16">
           <span className="section-subtitle">

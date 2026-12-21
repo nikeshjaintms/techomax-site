@@ -78,7 +78,7 @@ export default function TechFrontendSection() {
   ];
 
   return (
-    <section id="frontend-technologies" className="scroll-mt-28 py-24 md:py-32 px-6 lg:px-12 bg-slate-50 relative overflow-hidden border-b border-[rgba(47,107,255,0.08)]">
+    <section id="frontend-technologies" className="scroll-mt-28 section-spacing px-6 lg:px-12 bg-slate-50 relative overflow-hidden border-b border-[rgba(47,107,255,0.08)]">
       {/* Background Accent Mesh */}
       <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-gradient-to-l from-[#3CCBFF]/10 to-transparent rounded-full blur-[100px] pointer-events-none" />
 

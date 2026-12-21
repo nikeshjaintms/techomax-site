@@ -1,10 +1,11 @@
 "use client";
+import Image from "next/image";
 import { motion } from 'motion/react';
 import { HeartHandshake, Rocket, BookOpen, Globe, Sparkles } from 'lucide-react';
 
 export default function TeamCulture() {
   return (
-    <section className="py-[140px] px-6 lg:px-12 relative bg-white overflow-hidden">
+    <section className="section-spacing px-6 lg:px-12 relative bg-white overflow-hidden">
       <div className="max-w-[1320px] mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
@@ -20,11 +21,15 @@ export default function TeamCulture() {
                 transition={{ duration: 0.7 }}
                 className="w-[85%] h-[80%] rounded-[32px] overflow-hidden glass-card p-3 shadow-[0_20px_50px_rgba(41,98,255,0.12)] relative z-10"
               >
-                <img
-                  src="/images/team_culture_office.png"
-                  alt="Techomax Engineering Team Culture"
-                  className="w-full h-full object-cover rounded-[24px]"
-                />
+                <div className="relative w-full h-full rounded-[24px] overflow-hidden">
+                  <Image
+                    src="/images/team_culture_office.png"
+                    alt="Techomax Engineering Team Culture"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                    className="object-cover"
+                  />
+                </div>
               </motion.div>
 
               {/* Overlapping Floating Card 1 - Learning & Hackathons */}

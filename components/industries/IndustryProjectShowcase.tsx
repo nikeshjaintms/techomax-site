@@ -29,7 +29,7 @@ export default function IndustryProjectShowcase() {
   return (
     <section
       id="industry-projects"
-      className="py-20 md:py-28 px-4 sm:px-6 lg:px-12 bg-[#F8FAFC] bg-blueprint-lines border-y border-[rgba(18,59,143,0.08)] relative overflow-hidden"
+      className="section-spacing px-4 sm:px-6 lg:px-12 bg-[#F8FAFC] bg-blueprint-lines border-y border-[rgba(18,59,143,0.08)] relative overflow-hidden"
     >
       {/* Subtle Ambient Orbs */}
       <div

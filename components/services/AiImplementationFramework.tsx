@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function AiImplementationFramework() {
   return (
-    <section className="bg-[#0b1120] text-white py-24 relative overflow-hidden">
+    <section className="bg-[#0b1120] text-white section-spacing relative overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
           
@@ -12,8 +12,7 @@ export default function AiImplementationFramework() {
           <div className="lg:w-1/3 flex flex-col justify-between relative border-b border-white/10 pb-10 lg:border-b-0 lg:pb-0 lg:border-r lg:pr-16">
             <div>
               <h2 
-                className="text-4xl lg:text-5xl font-serif mb-6 leading-tight" 
-                style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}
+                className="text-4xl lg:text-5xl font-heading mb-6 leading-tight"
               >
                 AI<br />
                 Implementation<br />
@@ -34,7 +33,7 @@ export default function AiImplementationFramework() {
             
             {/* Discover & Align */}
             <div>
-              <h3 className="text-xl font-serif mb-4" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>
+              <h3 className="text-xl font-heading mb-4">
                 Discover & Align
               </h3>
               <div className="h-[1px] w-full bg-white/20 mb-6"></div>
@@ -60,7 +59,7 @@ export default function AiImplementationFramework() {
 
             {/* Build & Implement */}
             <div className="md:col-span-2">
-              <h3 className="text-xl font-serif mb-4" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>
+              <h3 className="text-xl font-heading mb-4">
                 Build & Implement
               </h3>
               <div className="h-[1px] w-full bg-white/20 mb-6"></div>
@@ -106,7 +105,7 @@ export default function AiImplementationFramework() {
 
             {/* Optimize & Scale */}
             <div>
-              <h3 className="text-xl font-serif mb-4" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>
+              <h3 className="text-xl font-heading mb-4">
                 Optimize & Scale
               </h3>
               <div className="h-[1px] w-full bg-white/20 mb-6"></div>

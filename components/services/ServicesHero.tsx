@@ -1,6 +1,7 @@
 "use client";
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 
@@ -22,9 +23,13 @@ export default function ServicesHero({
         animate={{ scale: 1 }}
         transition={{ duration: 1.5, ease: "easeOut" as const }}
       >
-         <div 
-           className="w-full h-full bg-cover bg-center bg-no-repeat"
-           style={{ backgroundImage: `url('/images/hero_call_center.jpg')` }}
+         <Image
+           src="/images/hero_call_center.jpg"
+           alt=""
+           fill
+           priority
+           sizes="100vw"
+           className="object-cover object-center"
          />
          
          {/* Premium Overlay: Navy gradient from left to right */}

@@ -13,9 +13,9 @@ export const metadata: Metadata = constructMetadata({
 
 export default function CaseStudiesPage() {
   return (
-    <div className="flex flex-col min-h-screen pt-[80px] lg:pt-[118px] bg-white">
+    <div className="flex flex-col bg-white">
       {/* Executive Case Studies Hero */}
-      <section className="py-16 md:py-24 px-6 lg:px-12 bg-[#F8FAFC] bg-blueprint-lines border-b border-[rgba(18,59,143,0.08)] relative overflow-hidden text-center">
+      <section className="section-spacing px-6 lg:px-12 bg-[#F8FAFC] bg-blueprint-lines border-b border-[rgba(18,59,143,0.08)] relative overflow-hidden text-center">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-[12%] w-[400px] h-[400px] rounded-full blur-[120px] opacity-[0.09]"

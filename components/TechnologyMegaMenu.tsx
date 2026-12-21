@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 interface TechnologyMegaMenuProps {
   onSelectTechnology: (sectionId?: string) => void;
@@ -82,8 +82,7 @@ export default function TechnologyMegaMenu({
   const renderCategory = (cat: TechCategory) => (
     <div key={cat.title} className="flex flex-col">
       <h4
-        className="text-[18px] text-white font-serif mb-2.5 leading-snug"
-        style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}
+        className="text-[18px] text-white font-heading mb-2.5 leading-snug"
       >
         {cat.title}
       </h4>
@@ -120,8 +119,7 @@ export default function TechnologyMegaMenu({
           >
             <div>
               <h3
-                className="text-[28px] leading-tight text-white mb-4 font-serif tracking-wide"
-                style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}
+                className="text-[28px] leading-tight text-white mb-4 font-heading tracking-wide"
               >
                 Tech
                 <br />

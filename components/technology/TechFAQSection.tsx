@@ -50,7 +50,7 @@ export default function TechFAQSection() {
   };
 
   return (
-    <section id="technology-faq" className="py-24 md:py-32 px-6 lg:px-12 bg-white relative overflow-hidden border-b border-[rgba(47,107,255,0.08)]">
+    <section id="technology-faq" className="section-spacing px-6 lg:px-12 bg-white relative overflow-hidden border-b border-[rgba(47,107,255,0.08)]">
       {/* Decorative Glow */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-[#2F6BFF]/10 to-transparent rounded-full blur-[100px] pointer-events-none" />
 

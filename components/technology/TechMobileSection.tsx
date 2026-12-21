@@ -67,7 +67,7 @@ export default function TechMobileSection() {
   ];
 
   return (
-    <section id="mobile-technologies" className="scroll-mt-28 py-24 md:py-32 px-6 lg:px-12 bg-white relative overflow-hidden border-b border-[rgba(47,107,255,0.08)]">
+    <section id="mobile-technologies" className="scroll-mt-28 section-spacing px-6 lg:px-12 bg-white relative overflow-hidden border-b border-[rgba(47,107,255,0.08)]">
       {/* Background Accent Glow */}
       <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-l from-[#2563EB]/10 to-transparent rounded-full blur-[100px] pointer-events-none" />
 

@@ -21,7 +21,7 @@ export default function Testimonials() {
   const isCompactMobile = viewportWidth < 420;
 
   return (
-    <section className="py-24 md:py-32 px-4 sm:px-6 lg:px-12 relative bg-[#EEF4FF] border-y border-[rgba(18,59,143,0.08)] overflow-hidden">
+    <section className="section-spacing px-4 sm:px-6 lg:px-12 relative bg-[#EEF4FF] border-y border-[rgba(18,59,143,0.08)] overflow-hidden">
       {/* Background Soft Glow Bulbs */}
       <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-blue-600/[0.05] rounded-full blur-[140px] pointer-events-none" />
 

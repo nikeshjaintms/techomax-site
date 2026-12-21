@@ -59,7 +59,7 @@ export default function EyeTrackingSubscribe() {
   };
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden flex justify-center px-4 border-t border-blue-600/10">
+    <section className="section-spacing bg-white relative overflow-hidden flex justify-center px-4 border-t border-blue-600/10">
       {/* Background decorations */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#60A5FA]/10 rounded-full blur-3xl pointer-events-none" />

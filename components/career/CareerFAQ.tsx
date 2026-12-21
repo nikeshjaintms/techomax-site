@@ -39,7 +39,7 @@ export default function CareerFAQ() {
   };
 
   return (
-    <section className="py-20 lg:py-32 bg-slate-50 font-sans relative overflow-hidden">
+    <section className="section-spacing bg-slate-50 font-sans relative overflow-hidden">
       {/* Background accents */}
       <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
       <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-3xl pointer-events-none" />

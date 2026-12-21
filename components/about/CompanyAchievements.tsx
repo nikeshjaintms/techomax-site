@@ -43,7 +43,7 @@ function CountUpNumber({ target, suffix }: { target: number; suffix: string }) {
 
 export default function CompanyAchievements() {
   return (
-    <section className="py-[140px] px-6 lg:px-12 relative bg-slate-50 overflow-hidden">
+    <section className="section-spacing px-6 lg:px-12 relative bg-slate-50 overflow-hidden">
       {/* Abstract vector glowing lines connecting the cubes */}
       <div className="absolute inset-0 bg-blueprint-lines opacity-50 pointer-events-none" />
 

@@ -15,12 +15,12 @@ export default function ProcessPage() {
   return (
     <div className="flex flex-col min-h-screen pt-[80px] lg:pt-[118px] bg-slate-50">
       {/* Premium Hero */}
-      <section className="py-20 md:py-28 px-6 lg:px-12 relative overflow-hidden bg-slate-800 text-white">
+      <section className="section-spacing px-6 lg:px-12 relative overflow-hidden bg-slate-800 text-white">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-slate-800 to-slate-900" />
         </div>
         
-        <div className="max-w-[1400px] mx-auto relative z-10 text-center max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto relative z-10 text-center">
           <span className="inline-block py-1.5 px-4 rounded-full bg-blue-500/20 text-blue-300 font-bold text-xs uppercase tracking-widest mb-6 border border-blue-400/20">
             How We Work
           </span>

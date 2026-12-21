@@ -1,9 +1,10 @@
 "use client";
+import Image from "next/image";
 import { UserRound, ArrowRight, Award, Users, Rocket, Globe } from 'lucide-react';
 
 export default function LeadershipSection() {
   return (
-    <section className="py-12 lg:py-16 bg-white font-sans overflow-hidden">
+    <section className="section-spacing-sm bg-white font-sans overflow-hidden">
       <div className="max-w-[1320px] mx-auto px-6 lg:px-12">
         
         {/* Top: Wide Image */}
@@ -13,9 +14,13 @@ export default function LeadershipSection() {
             background: "linear-gradient(135deg, #D7D5D3 0%, #CFCBC6 55%, #C6C5C0 100%)",
           }}
         >
-          <img 
+          <Image
             src="/images/ceo_image.png" 
             alt="Himanshu Prajapati - CEO" 
+            width={1254}
+            height={1254}
+            sizes="(max-width: 640px) 90vw, (max-width: 1024px) 70vw, 520px"
+            loading="lazy"
             className="h-[360px] sm:h-[440px] lg:h-[520px] w-auto max-w-full object-contain object-top sm:[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none"></div>

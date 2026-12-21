@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { constructMetadata } from "@/lib/metadata";
 import CTASection from "@/components/CTASection";
@@ -15,12 +16,12 @@ export default function DigitalTransformationPage() {
   return (
     <div className="flex flex-col min-h-screen pt-[80px] lg:pt-[118px] bg-slate-50">
       {/* Hero */}
-      <section className="py-20 md:py-32 px-6 lg:px-12 relative overflow-hidden bg-slate-800 text-white">
+      <section className="section-spacing px-6 lg:px-12 relative overflow-hidden bg-slate-800 text-white">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-br from-indigo-900 via-slate-800 to-slate-900" />
         </div>
         
-        <div className="max-w-[1400px] mx-auto relative z-10 text-center max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto relative z-10 text-center">
           <span className="inline-block py-1.5 px-4 rounded-full bg-blue-500/20 text-blue-300 font-bold text-xs uppercase tracking-widest mb-6 border border-blue-400/20">
             Enterprise Services
           </span>
@@ -34,13 +35,16 @@ export default function DigitalTransformationPage() {
       </section>
 
       {/* Content */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-12 max-w-[1200px] mx-auto">
+      <section className="section-spacing px-4 sm:px-6 lg:px-12 max-w-[1200px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
           <div className="relative order-2 md:order-1">
             <div className="absolute inset-0 bg-purple-500/10 rounded-3xl blur-2xl transform -rotate-3" />
-            <img 
+            <Image
               src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" 
               alt="Digital Transformation" 
+              width={800}
+              height={600}
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="relative z-10 rounded-3xl shadow-2xl object-cover h-[280px] sm:h-[380px] md:h-[500px] w-full"
             />
           </div>

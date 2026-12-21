@@ -1,11 +1,12 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "motion/react";
 
 export default function ContactHero() {
   return (
-    <section className="relative flex items-center min-h-[500px] md:min-h-[600px] lg:min-h-[650px] w-full pt-[112px] pb-14 md:pt-[130px] lg:pt-[150px] md:pb-16 overflow-hidden font-sans bg-slate-900">
+    <section className="relative flex items-center min-h-[460px] md:min-h-[520px] lg:min-h-[560px] w-full pt-[112px] pb-14 md:pt-[130px] lg:pt-[150px] md:pb-16 overflow-hidden font-sans bg-slate-900">
       {/* Background Image & Parallax Effect matching AboutHero & CareerHero */}
       <motion.div
         className="absolute inset-0 z-0"
@@ -13,9 +14,13 @@ export default function ContactHero() {
         animate={{ scale: 1 }}
         transition={{ duration: 1.5, ease: "easeOut" as const }}
       >
-        <div 
-          className="w-full h-full bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url('/images/contact_hero_uploaded.png')` }}
+        <Image
+          src="/images/contact_hero_uploaded.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
         />
 
         {/* Premium Overlay: Navy gradient from left to right */}

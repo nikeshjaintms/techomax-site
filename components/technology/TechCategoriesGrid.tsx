@@ -302,7 +302,7 @@ export default function TechCategoriesGrid() {
   };
 
   return (
-    <section id="ecosystem" className="py-24 md:py-32 bg-[#F7FAFF] relative overflow-hidden">
+    <section id="ecosystem" className="section-spacing bg-[#F7FAFF] relative overflow-hidden">
       {/* Subtle Background Elements */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-[#2F6BFF]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-[#3CCBFF]/10 to-transparent rounded-full blur-3xl pointer-events-none" />

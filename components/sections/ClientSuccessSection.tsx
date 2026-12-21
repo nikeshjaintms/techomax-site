@@ -29,7 +29,7 @@ export default function ClientSuccessSection() {
   ];
 
   return (
-    <section className="py-20 md:py-28 px-6 lg:px-12 bg-slate-50 relative overflow-hidden">
+    <section className="section-spacing px-6 lg:px-12 bg-slate-50 relative overflow-hidden">
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-blue-100/50 to-transparent rounded-full blur-[80px] pointer-events-none" />
 

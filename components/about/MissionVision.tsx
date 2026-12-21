@@ -3,7 +3,7 @@ import { Palette, MonitorSmartphone, ShieldCheck, Target } from 'lucide-react';
 
 export default function MissionVision() {
   return (
-    <section className="bg-white py-20 lg:py-32 font-sans">
+    <section className="section-spacing bg-white font-sans">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-12">
         
         {/* Why Choose Us Header */}

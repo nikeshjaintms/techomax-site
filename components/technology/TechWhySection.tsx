@@ -74,7 +74,7 @@ export default function TechWhySection() {
   ];
 
   return (
-    <section className="py-24 md:py-32 px-6 lg:px-12 bg-slate-50 relative overflow-hidden border-b border-[rgba(41,98,255,0.08)]">
+    <section className="section-spacing px-6 lg:px-12 bg-slate-50 relative overflow-hidden border-b border-[rgba(41,98,255,0.08)]">
       {/* Background Decorative Graphic */}
       <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
 

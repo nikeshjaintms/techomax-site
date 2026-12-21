@@ -1,12 +1,13 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
 
 export default function ArticleDetail() {
   return (
     <div className="flex flex-col min-h-screen pt-[100px] bg-white">
       {/* Hero */}
-      <section className="py-20 bg-slate-50 border-b border-slate-100 relative">
+      <section className="section-spacing bg-slate-50 border-b border-slate-100 relative">
         <div className="max-w-[800px] mx-auto px-6 lg:px-12 relative z-10">
           <Link href="/resources" className="inline-flex items-center gap-2 text-blue-600 hover:underline font-bold text-sm mb-8">
             <ArrowLeft size={16} /> Back to Resources
@@ -27,10 +28,13 @@ export default function ArticleDetail() {
       </section>
 
       {/* Content */}
-      <section className="py-16 px-6 lg:px-12 max-w-[800px] mx-auto w-full prose prose-lg prose-slate prose-headings:font-heading prose-headings:font-bold prose-a:text-blue-600 hover:prose-a:text-blue-700">
-        <img 
-          src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80" 
+      <section className="section-spacing-sm px-6 lg:px-12 max-w-[800px] mx-auto w-full prose prose-lg prose-slate prose-headings:font-heading prose-headings:font-bold prose-a:text-blue-600 hover:prose-a:text-blue-700">
+        <Image
+          src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80"
           alt="AI in Healthcare" 
+          width={1200}
+          height={800}
+          sizes="(max-width: 800px) 100vw, 800px"
           className="w-full h-80 object-cover rounded-2xl mb-12"
         />
         <p className="lead text-xl text-slate-600 font-medium">

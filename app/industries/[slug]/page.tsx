@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -146,7 +147,7 @@ export default async function IndustryPage({
       </section>
 
       {/* 2. How Techomax Helps + Business Challenges & Impact */}
-      <section className="py-20 md:py-28 bg-white px-4 sm:px-6 lg:px-12">
+      <section className="section-spacing bg-white px-4 sm:px-6 lg:px-12">
         <div className="max-w-[1240px] mx-auto">
           <SectionTitle
             subtitle="How Techomax Helps"
@@ -253,7 +254,7 @@ export default async function IndustryPage({
       {relatedProjects.length > 0 && (
         <section
           id="industry-projects"
-          className="py-20 md:py-28 bg-[#F8FAFC] bg-blueprint-lines px-4 sm:px-6 lg:px-12 border-y border-[rgba(18,59,143,0.08)]"
+          className="section-spacing bg-[#F8FAFC] bg-blueprint-lines px-4 sm:px-6 lg:px-12 border-y border-[rgba(18,59,143,0.08)]"
         >
           <div className="max-w-[1240px] mx-auto">
             <SectionTitle
@@ -290,7 +291,7 @@ export default async function IndustryPage({
       )}
 
       {/* 4. Software & Digital Solutions (Asymmetric 5/7 Split Editorial Showcase) */}
-      <section className="py-20 md:py-28 bg-white px-4 sm:px-6 lg:px-12 relative overflow-hidden">
+      <section className="section-spacing bg-white px-4 sm:px-6 lg:px-12 relative overflow-hidden">
         <WaveLinesBackground strokeColor="#123B8F" />
 
         <div className="max-w-[1240px] mx-auto relative z-10">
@@ -409,7 +410,7 @@ export default async function IndustryPage({
       </section>
 
       {/* 5. AI Solutions Dark Tech Showcase (Matching Techomax AI Pages) */}
-      <section className="py-20 md:py-28 bg-[#040B16] px-4 sm:px-6 lg:px-12 relative overflow-hidden">
+      <section className="section-spacing bg-[#040B16] px-4 sm:px-6 lg:px-12 relative overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-0 left-1/4 w-[480px] h-[480px] bg-blue-600/12 rounded-full blur-[130px]"
@@ -476,7 +477,7 @@ export default async function IndustryPage({
       </section>
 
       {/* 6. Tech Stack Banner (Clean Light Blueprint Contrast Matching Case Study Detail) */}
-      <section className="py-14 bg-[#F4F7FD] px-4 sm:px-6 lg:px-12 border-y border-[rgba(18,59,143,0.08)]">
+      <section className="section-spacing-sm bg-[#F4F7FD] px-4 sm:px-6 lg:px-12 border-y border-[rgba(18,59,143,0.08)]">
         <div className="max-w-[1240px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3.5 shrink-0">
             <div className="w-11 h-11 rounded-2xl bg-[#123B8F] text-white flex items-center justify-center shadow-[0_6px_16px_rgba(18,59,143,0.22)]">
@@ -506,7 +507,7 @@ export default async function IndustryPage({
       </section>
 
       {/* 7. Explore Other Industries (Spacious 2-Column Horizontal Directory Cards) */}
-      <section className="py-20 md:py-24 bg-white px-4 sm:px-6 lg:px-12 border-b border-slate-100">
+      <section className="section-spacing bg-white px-4 sm:px-6 lg:px-12 border-b border-slate-100">
         <div className="max-w-[1240px] mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 md:mb-12">
             <div>
@@ -540,11 +541,11 @@ export default async function IndustryPage({
               >
                 {/* Clean Unobstructed Visual Frame */}
                 <div className="relative w-full sm:w-[200px] lg:w-[220px] aspect-[16/10] sm:aspect-auto sm:min-h-[155px] rounded-[18px] bg-[#F4F7FD] overflow-hidden border border-slate-200/70 shrink-0">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={other.coverImage}
                     alt={other.title}
-                    loading="lazy"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 220px"
                     className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 </div>

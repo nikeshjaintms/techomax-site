@@ -65,7 +65,7 @@ export default function CaseStudiesList() {
   });
 
   return (
-    <section className="py-20 px-6 lg:px-12 max-w-[1400px] mx-auto w-full">
+    <section className="section-spacing px-6 lg:px-12 max-w-[1400px] mx-auto w-full">
       {/* Filters */}
       <div className="mb-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
         <div className="flex items-center gap-4 text-slate-700 font-bold font-heading">
@@ -137,6 +137,8 @@ export default function CaseStudiesList() {
                 <img 
                   src={project.image} 
                   alt={project.title} 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute top-4 left-4 z-20 flex gap-2">

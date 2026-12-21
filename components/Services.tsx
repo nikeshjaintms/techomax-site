@@ -116,7 +116,7 @@ export default function Services() {
 
 
   return (
-    <section className="relative overflow-hidden bg-white py-24 md:py-32">
+    <section className="section-spacing relative overflow-hidden bg-white">
       <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-12">
         <SectionTitle
           subtitle="What We Do"
@@ -146,6 +146,7 @@ export default function Services() {
             return (
               <motion.div
                 key={service.id}
+                initial={false}
                 onMouseEnter={() => {
                   setIsAccordionPaused(true);
                   setExpandedIndex(idx);

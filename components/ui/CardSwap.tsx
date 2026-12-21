@@ -136,7 +136,13 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
             {item.image && (
               <div className="card-swap-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.image} alt={item.alt ?? item.title ?? ''} draggable={false} />
+                <img
+                  src={item.image}
+                  alt={item.alt ?? item.title ?? ''}
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                />
               </div>
             )}
           </div>

@@ -162,7 +162,7 @@ export default async function AiServicePage({ params }: { params: Promise<{ slug
       />
 
       {/* Tech Stack */}
-      <section className="py-24 bg-[#0f172a] px-6 lg:px-12 border-y border-white/5 relative overflow-hidden">
+      <section className="section-spacing bg-[#0f172a] px-6 lg:px-12 border-y border-white/5 relative overflow-hidden">
         {/* Subtle background glows */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
         <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-cyan-600/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
@@ -171,7 +171,7 @@ export default async function AiServicePage({ params }: { params: Promise<{ slug
           <div className="inline-block px-4 py-1.5 rounded-full bg-blue-900/40 border border-blue-500/20 text-blue-400 font-bold text-sm tracking-wide mb-6">
             CORE TECHNOLOGIES
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-white tracking-wide" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading text-white tracking-wide">
             Tech Stack to Develop {service.title} Solutions
           </h2>
         </div>
@@ -194,10 +194,10 @@ export default async function AiServicePage({ params }: { params: Promise<{ slug
       </section>
 
       {/* Benefits */}
-      <section className="py-24 bg-white px-6 lg:px-12 border-b border-slate-100">
+      <section className="section-spacing bg-white px-6 lg:px-12 border-b border-slate-100">
         <div className="max-w-[1400px] mx-auto">
           <div className="mb-16">
-            <h2 className="text-3xl lg:text-4xl font-serif text-slate-900 max-w-2xl leading-tight" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>
+            <h2 className="text-3xl lg:text-4xl font-heading text-slate-900 max-w-2xl leading-tight">
               {isAdaptive
                 ? `Hiring Our ${service.title} Services can be a Game-Changing Move for You`
                 : "We're the Best Fit for Your Needs. Know Why We're Different."}
@@ -244,13 +244,13 @@ export default async function AiServicePage({ params }: { params: Promise<{ slug
 
 
       {/* Use Cases Section */}
-      <section className="py-24 bg-[#0f172a] px-6 lg:px-12 border-t border-white/5 relative overflow-hidden">
+      <section className="section-spacing bg-[#0f172a] px-6 lg:px-12 border-t border-white/5 relative overflow-hidden">
         {/* Background glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-blue-900/10 blur-[120px] rounded-full pointer-events-none"></div>
 
         <div className="max-w-[1400px] mx-auto relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-serif text-white mb-4" style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}>
+            <h2 className="text-3xl lg:text-4xl font-heading text-white mb-4">
               Real-World Applications
             </h2>
             <p className="text-slate-400 max-w-2xl mx-auto text-lg">

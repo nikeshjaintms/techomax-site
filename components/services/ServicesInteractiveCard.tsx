@@ -142,7 +142,7 @@ export default function ServicesInteractiveCard({
   const [activeTab, setActiveTab] = useState<ServiceCategory>(SERVICE_CATEGORIES[0]);
 
   return (
-    <section className="py-20 md:py-28 px-4 sm:px-6 lg:px-12 bg-white relative overflow-hidden font-sans">
+    <section className="section-spacing px-4 sm:px-6 lg:px-12 bg-white relative overflow-hidden font-sans">
       
       <div className="max-w-[1380px] mx-auto relative z-10">
         

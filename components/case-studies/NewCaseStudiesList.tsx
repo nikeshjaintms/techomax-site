@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import Link from "next/link";
+import Image from "next/image";
 import { PORTFOLIO_CATEGORIES, PORTFOLIO_ITEMS } from "@/data/portfolio";
 
 export default function NewCaseStudiesList() {
@@ -22,7 +23,7 @@ export default function NewCaseStudiesList() {
   }, [activeCategory]);
 
   return (
-    <div className="bg-[#f8f9fa] font-sans pb-24">
+    <div className="bg-[#f8f9fa] font-sans">
       {/* FILTER SECTION */}
       <section className="px-4 sm:px-6 lg:px-12 max-w-[1400px] mx-auto pt-12 mb-14">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-4">
@@ -60,12 +61,13 @@ export default function NewCaseStudiesList() {
               >
                 {/* Image Container */}
                 <div className="w-full lg:w-[44%] aspect-[16/10] rounded-2xl overflow-hidden relative shadow-sm bg-slate-50 border border-slate-100">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={item.image}
                     alt={item.title}
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 616px"
                     loading="lazy"
-                    className="w-full h-full object-contain transform group-hover:scale-103 transition-transform duration-700 ease-in-out"
+                    className="object-contain transform group-hover:scale-103 transition-transform duration-700 ease-in-out"
                   />
                 </div>
 

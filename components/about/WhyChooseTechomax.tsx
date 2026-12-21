@@ -49,7 +49,7 @@ const whyCards = [
 
 export default function WhyChooseTechomax() {
   return (
-    <section className="py-[140px] px-6 lg:px-12 relative bg-slate-50 overflow-hidden">
+    <section className="section-spacing px-6 lg:px-12 relative bg-slate-50 overflow-hidden">
       <div className="absolute inset-0 bg-blueprint-lines opacity-40 pointer-events-none" />
 
       <div className="max-w-[1320px] mx-auto relative z-10">

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import AiImplementationFramework from '@/components/services/AiImplementationFramework';
@@ -29,9 +30,13 @@ export default function AiServicesIndex() {
   return (
     <div className="bg-white min-h-screen overflow-x-hidden">
       <section className="relative flex min-h-[520px] md:min-h-[600px] items-center overflow-hidden bg-slate-950 pt-[112px] pb-16 md:pt-[130px]">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/ai_hero_graphic.jpg')" }}
+        <Image
+          src="/images/ai_hero_graphic.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(2,6,23,.96)_0%,rgba(2,6,23,.82)_48%,rgba(2,6,23,.35)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(2,6,23,.12),rgba(2,6,23,.55))]" />
@@ -51,7 +56,7 @@ export default function AiServicesIndex() {
       </section>
 
       {/* Services Grid Section */}
-      <section className="max-w-[1400px] mx-auto px-6 lg:px-12 py-20">
+      <section className="max-w-[1400px] mx-auto px-6 lg:px-12 section-spacing">
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {topAiServices.map((service) => (

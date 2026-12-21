@@ -39,7 +39,7 @@ export default function TechCTASection() {
   ];
 
   return (
-    <section className="py-24 md:py-32 px-6 lg:px-16 bg-[#030712] relative overflow-hidden font-sans border-t border-white/5">
+    <section className="section-spacing px-6 lg:px-16 bg-[#030712] relative overflow-hidden font-sans border-t border-white/5">
       {/* ─────────────────────────────────────────────────────────────
           HOLOGRAPHIC 3D GRID BACKGROUND
           ───────────────────────────────────────────────────────────── */}

@@ -1,114 +1,180 @@
 "use client";
-import React, { useEffect, useRef } from 'react';
+
+import React, { useEffect, useRef } from "react";
 
 export default function ParticleNetwork() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    
-    let animationFrameId: number;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    const context = ctx;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    let animationFrameId = 0;
     let particles: Particle[] = [];
-    
+    let width = 0;
+    let height = 0;
+    let lastFrame = 0;
+    let visible = false;
+
     class Particle {
       x: number;
       y: number;
       vx: number;
       vy: number;
       radius: number;
-      
-      constructor(width: number, height: number) {
+
+      constructor() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        // Moderate movement for an ambient background
         this.vx = (Math.random() - 0.5) * 1.0;
         this.vy = (Math.random() - 0.5) * 1.0;
-        this.radius = Math.random() * 2.0 + 2.0; // Perfectly balanced size
+        this.radius = Math.random() * 2.0 + 2.0;
       }
-      
-      update(width: number, height: number) {
-        this.x += this.vx;
-        this.y += this.vy;
-        
-        // Bounce off walls
-        if (this.x < 0) { this.x = 0; this.vx *= -1; }
-        if (this.x > width) { this.x = width; this.vx *= -1; }
-        if (this.y < 0) { this.y = 0; this.vy *= -1; }
-        if (this.y > height) { this.y = height; this.vy *= -1; }
+
+      update(frameScale: number) {
+        this.x += this.vx * frameScale;
+        this.y += this.vy * frameScale;
+
+        if (this.x < 0) {
+          this.x = 0;
+          this.vx *= -1;
+        }
+        if (this.x > width) {
+          this.x = width;
+          this.vx *= -1;
+        }
+        if (this.y < 0) {
+          this.y = 0;
+          this.vy *= -1;
+        }
+        if (this.y > height) {
+          this.y = height;
+          this.vy *= -1;
+        }
       }
-      
-      draw(ctx: CanvasRenderingContext2D) {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        // Cyan color to match the tech theme with a glowing effect
-        ctx.fillStyle = 'rgba(6, 182, 212, 0.9)';
-        ctx.shadowBlur = 15;
-        ctx.shadowColor = 'rgba(6, 182, 212, 0.8)';
-        ctx.fill();
-        // Reset shadow for lines
-        ctx.shadowBlur = 0;
+
+      draw() {
+        context.beginPath();
+        context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        context.fillStyle = "rgba(6, 182, 212, 0.9)";
+        context.shadowBlur = 8;
+        context.shadowColor = "rgba(6, 182, 212, 0.8)";
+        context.fill();
+        context.shadowBlur = 0;
       }
     }
-    
+
     const initParticles = () => {
       particles = [];
-      // Adjust particle density for perfect balance
-      const numParticles = Math.floor((canvas.width * canvas.height) / 10000);
-      for (let i = 0; i < numParticles; i++) {
-        particles.push(new Particle(canvas.width, canvas.height));
-      }
+      const count = Math.min(48, Math.max(12, Math.floor((width * height) / 18000)));
+      for (let i = 0; i < count; i++) particles.push(new Particle());
     };
 
-    const resize = () => {
-      // Get the parent container's size
-      const parent = canvas.parentElement;
-      if (parent) {
-        canvas.width = parent.offsetWidth;
-        canvas.height = parent.offsetHeight;
-        initParticles();
+    const drawNetwork = (now: number) => {
+      animationFrameId = 0;
+      if (!visible || document.hidden) return;
+
+      if (!reduceMotion && lastFrame && now - lastFrame < 1000 / 30) {
+        animationFrameId = requestAnimationFrame(drawNetwork);
+        return;
       }
-    };
-    
-    const drawNetwork = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
+
+      const frameScale = lastFrame
+        ? Math.min((now - lastFrame) / (1000 / 60), 3)
+        : 1;
+      lastFrame = now;
+      context.clearRect(0, 0, width, height);
+
       for (let i = 0; i < particles.length; i++) {
-        particles[i].update(canvas.width, canvas.height);
-        particles[i].draw(ctx);
-        
-        // Draw connecting lines between close particles
+        const particle = particles[i];
+        particle.update(frameScale);
+        particle.draw();
+
         for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-          
-          // Connect further since nodes are larger
-          if (distance < 190) {
-            ctx.beginPath();
-            // Opacity decreases as distance increases, but starts higher
+          const dx = particle.x - particles[j].x;
+          const dy = particle.y - particles[j].y;
+          const distanceSquared = dx * dx + dy * dy;
+
+          if (distanceSquared < 190 * 190) {
+            const distance = Math.sqrt(distanceSquared);
             const opacity = 0.7 * (1 - distance / 190);
-            ctx.strokeStyle = `rgba(6, 182, 212, ${opacity})`;
-            ctx.lineWidth = 1.5; // Balanced thickness
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
+            context.beginPath();
+            context.strokeStyle = `rgba(6, 182, 212, ${opacity})`;
+            context.lineWidth = 1.5;
+            context.moveTo(particle.x, particle.y);
+            context.lineTo(particles[j].x, particles[j].y);
+            context.stroke();
           }
         }
       }
-      
+
+      if (!reduceMotion) {
+        animationFrameId = requestAnimationFrame(drawNetwork);
+      }
+    };
+
+    const wake = () => {
+      if (animationFrameId || !visible || document.hidden) return;
       animationFrameId = requestAnimationFrame(drawNetwork);
     };
-    
-    window.addEventListener('resize', resize);
+
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+
+      width = parent.offsetWidth;
+      height = parent.offsetHeight;
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      initParticles();
+      lastFrame = 0;
+
+      if (reduceMotion && visible) drawNetwork(performance.now());
+      else wake();
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+        lastFrame = 0;
+      } else {
+        wake();
+      }
+    };
+
+    const intersection = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (!visible) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = 0;
+          lastFrame = 0;
+        } else if (reduceMotion) {
+          drawNetwork(performance.now());
+        } else {
+          wake();
+        }
+      },
+      { rootMargin: "160px" }
+    );
+
+    intersection.observe(canvas);
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", onVisibilityChange);
     resize();
-    drawNetwork();
-    
+
     return () => {
-      window.removeEventListener('resize', resize);
+      intersection.disconnect();
+      window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);

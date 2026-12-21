@@ -31,7 +31,7 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
       />
-      <div className="min-h-screen bg-white text-[#111827] font-sans antialiased selection:bg-slate-800/20 selection:text-slate-800 overflow-clip">
+      <div className="bg-white text-[#111827] font-sans antialiased selection:bg-slate-800/20 selection:text-slate-800 overflow-clip">
         <AboutHero />
         <OurStory />
         <MissionAndVision />

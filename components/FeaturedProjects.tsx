@@ -1,6 +1,7 @@
 "use client";
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useInView, useReducedMotion } from 'motion/react';
+import Image from 'next/image';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const projects = [
@@ -34,17 +35,20 @@ const projects = [
 ];
 
 export default function FeaturedProjects() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { margin: '100px' });
+  const shouldReduceMotion = useReducedMotion();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
   // Auto-play functionality
   useEffect(() => {
-    if (!isAutoPlaying) return;
+    if (!isAutoPlaying || !isInView || shouldReduceMotion) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev === projects.length - 1 ? 0 : prev + 1));
     }, 5000);
     return () => clearInterval(interval);
-  }, [isAutoPlaying, currentIndex]);
+  }, [isAutoPlaying, isInView, shouldReduceMotion]);
 
   const nextSlide = () => {
     setIsAutoPlaying(false);
@@ -59,7 +63,7 @@ export default function FeaturedProjects() {
   const currentProject = projects[currentIndex];
 
   return (
-    <section className="bg-white py-24 md:py-32 relative overflow-hidden font-sans">
+    <section ref={sectionRef} className="bg-white section-spacing relative overflow-hidden font-sans">
 
       {/* Background Subtle Elements */}
       <div className="absolute top-0 right-0 w-1/2 h-full bg-slate-50 -skew-x-12 translate-x-32 pointer-events-none z-0"></div>
@@ -210,10 +214,12 @@ export default function FeaturedProjects() {
                 transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
                 className="absolute inset-0 w-full h-full origin-center"
               >
-                <img
+                <Image
                   src={currentProject.image}
                   alt={currentProject.title}
-                  className="w-full h-full object-cover object-center"
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 55vw"
+                  className="object-cover object-center"
                 />
 
                 {/* Subtle Image Overlay */}

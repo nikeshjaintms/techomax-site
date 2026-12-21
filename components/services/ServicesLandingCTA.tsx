@@ -18,7 +18,7 @@ export default function ServicesLandingCTA({ onContactUs }: ServicesLandingCTAPr
     }
   };
   return (
-    <section className="py-[140px] px-6 md:px-16 lg:px-20 relative bg-slate-50 overflow-hidden font-sans">
+    <section className="section-spacing px-6 md:px-16 lg:px-20 relative bg-slate-50 overflow-hidden font-sans">
       {/* Concentric Wave Vector Background (Matched with Reference Site) */}
       <WaveLinesBackground strokeColor="#2563EB" />
 

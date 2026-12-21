@@ -69,7 +69,7 @@ export default function Technologies() {
   const displayItems = getDisplayItems();
 
   return (
-    <section className="bg-white py-20 md:py-32 px-4 sm:px-6 relative z-10 overflow-hidden border-t border-[rgba(18,59,143,0.06)]">
+    <section className="section-spacing bg-white px-4 sm:px-6 relative z-10 overflow-hidden border-t border-[rgba(18,59,143,0.06)]">
       <div className="max-w-7xl w-full mx-auto text-center">
 
         {/* Section Header */}
@@ -126,6 +126,8 @@ export default function Technologies() {
                 <img
                   src={tech.logo}
                   alt={tech.name}
+                  loading="lazy"
+                  decoding="async"
                   className="max-w-full max-h-full object-contain filter drop-shadow-sm"
                 />
               </div>

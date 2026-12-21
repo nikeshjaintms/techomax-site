@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 
@@ -59,7 +60,7 @@ export default function CompanyStoryTimeline() {
   return (
     <section
       id="our-journey"
-      className="relative py-16 md:py-28 bg-white font-sans overflow-hidden"
+      className="section-spacing relative bg-white font-sans overflow-hidden"
     >
       <div className="max-w-[1200px] w-full mx-auto px-5 sm:px-6">
         {/* Section Header */}
@@ -190,15 +191,16 @@ export default function CompanyStoryTimeline() {
                     ].map((img, i) => (
                       <div
                         key={i}
-                        className={`rounded-[16px] overflow-hidden bg-slate-50 ${
+                        className={`relative rounded-[16px] overflow-hidden bg-slate-50 ${
                           i % 2 === 0 ? "aspect-[4/5]" : "aspect-[4/3]"
                         } shadow-sm shrink-0`}
                       >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <Image
                           src={img}
-                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                           alt={milestone.title}
+                          fill
+                          sizes="(max-width: 768px) 30vw, 14vw"
+                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                         />
                       </div>
                     ))}
@@ -224,15 +226,16 @@ export default function CompanyStoryTimeline() {
                       .map((img, i) => (
                         <div
                           key={i}
-                          className={`rounded-[16px] overflow-hidden bg-slate-50 ${
+                          className={`relative rounded-[16px] overflow-hidden bg-slate-50 ${
                             i % 2 === 0 ? "aspect-[4/3]" : "aspect-[4/5]"
                           } shadow-sm shrink-0`}
                         >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
+                          <Image
                             src={img}
-                            className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                             alt={milestone.title}
+                            fill
+                            sizes="(max-width: 768px) 30vw, 14vw"
+                            className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                           />
                         </div>
                       ))}

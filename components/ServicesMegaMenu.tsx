@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 export type MegaMenuServicePage =
   | 'services'
@@ -139,8 +139,7 @@ export default function ServicesMegaMenu({
           >
             <div>
               <h3
-                className="text-[32px] leading-tight text-white mb-6 font-serif tracking-wide"
-                style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}
+                className="text-[32px] leading-tight text-white mb-6 font-heading tracking-wide"
               >
                 Our Core
                 <br />
@@ -159,8 +158,7 @@ export default function ServicesMegaMenu({
             {categories.map((cat) => (
               <motion.div key={cat.title} variants={itemVariants} className="flex flex-col">
                 <h4
-                  className="text-[19px] text-white font-serif mb-3.5 min-h-[48px] flex items-end leading-snug"
-                  style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}
+                  className="text-[19px] text-white font-heading mb-3.5 min-h-[48px] flex items-end leading-snug"
                 >
                   {cat.title}
                 </h4>
