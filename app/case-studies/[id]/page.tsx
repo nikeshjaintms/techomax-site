@@ -55,7 +55,10 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
   return (
     <div className="flex flex-col bg-white">
       {/* 1. Hero Section (Clean, No Image) */}
-      <section className="section-spacing px-6 lg:px-12 bg-[#040B16] relative overflow-hidden">
+      <section
+        className="section-spacing px-6 lg:px-12 bg-[#040B16] relative overflow-hidden"
+        style={{ paddingTop: "clamp(10rem, 12vw, 12rem)" }}
+      >
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:36px_36px] opacity-25 pointer-events-none" />
         <div className="absolute top-0 right-1/4 w-[420px] h-[420px] bg-blue-600/15 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-[380px] h-[380px] bg-cyan-500/10 rounded-full blur-[110px] pointer-events-none" />
